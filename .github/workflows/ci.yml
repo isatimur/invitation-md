@@ -27,7 +27,7 @@ jobs:
         run: |
           for f in examples/*.json; do
             node cli/invitation-md.mjs validate "$f"
-            node cli/invitation-md.mjs render "$f" --out "$RUNNER_TEMP/$(basename "${f%.json}").html"
+            node cli/invitation-md.mjs render "$f" --out-dir "$RUNNER_TEMP/$(basename "${f%.json}")"
           done
 
   repo-check:
