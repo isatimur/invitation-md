@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-US" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Details · Pip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
+<style>
+@page{size:101.6mm 152.4mm;margin:0}
+:root{--page-w:101.6mm;--page-h:152.4mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9dbd6;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;--u:calc(var(--k) * 1mm);
+  font-size:calc(var(--k) * var(--scale, 1) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.16);overflow-wrap:break-word;hyphens:manual}
+.card>.art{position:absolute;inset:0;pointer-events:none}
+.card>.art>svg{position:absolute;overflow:visible}
+.card>.art>svg.full{inset:0;width:100%;height:100%}
+.card .fit{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.card .fit>.in{margin-block:auto;width:100%}
+.card .datebig,.card .ageline:empty{display:none}
+.card .names span{display:inline-block}
+.card p,.card h1,.card h2{text-wrap:balance}
+.card .mono svg{display:block;width:100%;height:100%;overflow:visible}
+.card ol,.card ul{list-style:none}
+.card .photo{overflow:hidden}
+.card .photo img{display:block;width:100%;height:100%;object-fit:cover}
+html[dir=rtl] .card *{letter-spacing:0!important}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#4f5358;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none;break-after:page;page-break-after:always}
+  .card:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-party{background:#cdeeff;color:#211c55;font-family:"Nunito","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:700;text-align:center;padding:calc(26*var(--u)) calc(11*var(--u)) calc(12*var(--u))}
+.theme-party .art svg.full{position:absolute;inset:0;width:100%;height:100%}
+.theme-party .art svg.bunting{position:absolute;top:0;left:0;width:100%;height:calc(24*var(--u))}
+.theme-party .fit{background:#fff;border:.6mm solid #211c55;border-radius:calc(5*var(--u));box-shadow:calc(1.6*var(--u)) calc(1.6*var(--u)) 0 #211c55;padding:calc(5*var(--u)) calc(6*var(--u))}
+.theme-party .names.n-short{font-size:6.2em}
+.theme-party .mono{width:7.6em;height:7.6em;margin:0 auto .5em;transform:rotate(-8deg)}
+.theme-party .mono.small{width:5em;height:5em}
+.theme-party .hosts,.theme-party .lead{font-weight:900;font-size:.86em;text-transform:uppercase;letter-spacing:.06em;line-height:1.35;color:#4b4785}
+.theme-party .lead{max-width:20em;margin:.2em auto 0}
+.theme-party .names{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:400;font-size:4.3em;line-height:1;margin:.12em 0 .14em;color:#ff5a4f;text-shadow:.055em .055em 0 #211c55;letter-spacing:.01em}
+.theme-party .names .name{display:block}
+.theme-party .names .amp{display:block;font-size:.5em;color:#7b5cff}
+.theme-party .names .comma{display:none}
+.theme-party .ageline{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;background:#7b5cff;color:#fff;font-size:1em;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3em}
+.theme-party .when{margin-top:.5em}
+.theme-party .date{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-size:1.45em;line-height:1.15}
+.theme-party .time{font-weight:900;color:#ff5a4f;font-size:1.1em}
+.theme-party .where{margin-top:.6em}
+.theme-party .venue{font-weight:900;font-size:1.08em}
+.theme-party .addr{font-weight:700;font-size:.95em;color:#4b4785;line-height:1.35}
+.theme-party .dress{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;background:#22c2a0;color:#fff;margin-top:.6em;font-size:.9em}
+.theme-party .reply{margin-top:.8em;font-weight:800;font-size:.86em;color:#4b4785}
+.theme-party .sect{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:400;font-size:2.8em;line-height:1;color:#ff5a4f;text-shadow:.05em .05em 0 #211c55;margin-bottom:.35em}
+.theme-party .sched{display:inline-block;text-align:start;margin-bottom:.8em}
+.theme-party .sched li{display:flex;gap:.7em;align-items:center;padding:.18em 0}
+.theme-party .sched .t{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;flex:none;background:#ffc93c;color:#211c55;font-size:.85em;min-width:5em;text-align:center}
+.theme-party .sched .i{font-weight:800}
+.theme-party .label{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;background:#211c55;color:#fff;font-size:.74em;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3em}
+.theme-party .map{font-weight:800;color:#7b5cff;font-size:.9em}
+.theme-party .notes{margin-top:.8em;font-size:.95em;line-height:1.4}
+.theme-party .notes p+p{margin-top:.4em}
+.theme-party.std{padding:calc(20*var(--u)) calc(12*var(--u)) calc(10*var(--u))}
+.theme-party.std .names.n-short{font-size:5em}
+.theme-party.std .fit>.in{display:grid;grid-template-columns:auto 1fr;column-gap:calc(5*var(--u));align-items:center;text-align:start}
+.theme-party.std .in>*{grid-column:2}
+.theme-party.std .mono{grid-column:1;grid-row:1 / span 7;width:8.6em;height:8.6em;margin:0}
+.theme-party.std .kicker{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;justify-self:start;background:#ff5a4f;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:.86em}
+.theme-party.std .names{font-size:3.6em;margin:.12em 0}
+.theme-party.std .names .name,.theme-party.std .names .amp{display:inline-block}
+.theme-party.std .ageline{justify-self:start}
+.theme-party.std .when{margin:0}
+.theme-party.std .place{font-weight:900;color:#4b4785}
+.theme-party.std .follow{font-weight:800;font-size:.82em;color:#7b5cff;margin-top:.4em}
+.theme-party.det{padding:calc(20*var(--u)) calc(8*var(--u)) calc(9*var(--u))}
+.theme-party.det .fit{padding:calc(5*var(--u)) calc(5*var(--u))}
+.theme-party.det .mono{display:none}
+.theme-party.det .sect{font-size:2.4em;margin-bottom:.1em}
+.theme-party.det .blk{margin-top:.55em}
+.theme-party.det .date{font-size:1.15em}
+.theme-party.det .time,.theme-party.det .addr,.theme-party.det .replyby,.theme-party.det .replyto,.theme-party.det .rnote{font-size:.88em}
+.theme-party.det .dress{margin:0}
+.theme-party.det .sched{margin:0}
+.theme-party.det .notes{margin:0;font-size:.88em}
+.theme-party.env{padding:calc(28*var(--u)) calc(12*var(--u)) calc(12*var(--u));padding-inline-start:30%}
+.theme-party.env .from{position:absolute;z-index:1;top:calc(9*var(--u));inset-inline-start:calc(9*var(--u));display:flex;gap:.6em;align-items:center;text-align:start;background:#fff;border:.5mm solid #211c55;border-radius:calc(3*var(--u));padding:.5em .9em .5em .5em}
+.theme-party.env .mono.tiny{width:3.4em;height:3.4em;flex:none;margin:0}
+.theme-party.env .ret{font-size:.78em;font-weight:800;line-height:1.35;color:#4b4785}
+.theme-party.env .fit{text-align:start;padding:calc(5*var(--u)) calc(7*var(--u))}
+.theme-party.env .guest{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-size:2.1em;line-height:1.05;color:#ff5a4f;text-shadow:.05em .05em 0 #211c55;margin-bottom:.2em}
+.theme-party.env .gaddr{font-weight:800;font-size:1.05em;line-height:1.4}
+
+</style>
+</head>
+<body>
+<article class="card det theme-party" style="--w:101.6mm;--h:152.4mm;--k:1.0000">
+<div class="art" aria-hidden="true"><svg class="full" viewBox="0 0 101.6 152.4" preserveAspectRatio="xMidYMid slice"><rect x="40.53" y="54.63" width="5.31" height="1.91" rx="0.96" fill="#7b5cff" transform="rotate(187.56 43.18 55.58)"/><polygon points="40.13,69.01 40.01,66.82 37.97,66 40.02,65.22 40.16,63.03 41.54,64.73 43.67,64.19 42.48,66.03 43.65,67.89 41.53,67.32" fill="#ff5a4f"/><rect x="24.43" y="48.01" width="5.23" height="1.88" rx="0.94" fill="#ff5a4f" transform="rotate(99.92 27.04 48.95)"/><circle cx="29.9" cy="105.77" r="2.53" fill="#ffffff"/><path d="M21.95 61.89q1.54 -2.2 3.08 0t3.08 0" fill="none" stroke="#22c2a0" stroke-width="0.97" stroke-linecap="round" transform="rotate(292.96 25.03 61.89)"/><path d="M4.97 113.95q2.02 -2.88 4.03 0t4.03 0" fill="none" stroke="#ffc93c" stroke-width="1.27" stroke-linecap="round" transform="rotate(0.5 9 113.95)"/><polygon points="65.46,64.16 66.7,65.2 68.16,64.5 67.57,66.01 68.68,67.18 67.06,67.08 66.29,68.5 65.89,66.93 64.3,66.64 65.67,65.77" fill="#ffc93c"/><circle cx="20.59" cy="103.99" r="1.69" fill="#ff5a4f"/><polygon points="34.27,114.62 34.33,116.04 35.64,116.59 34.31,117.08 34.2,118.5 33.32,117.38 31.93,117.71 32.72,116.53 31.98,115.32 33.35,115.7" fill="#7b5cff"/><polygon points="87.92,33.8 86.51,34.47 86.52,36.03 85.44,34.89 83.96,35.39 84.71,34.02 83.78,32.76 85.32,33.05 86.23,31.77 86.43,33.33" fill="#22c2a0"/><circle cx="52.93" cy="32.82" r="2.1" fill="#ff5a4f"/><polygon points="92.22,102.88 93.13,100.89 91.71,99.23 93.88,99.48 95.02,97.62 95.45,99.76 97.57,100.27 95.67,101.34 95.84,103.52 94.23,102.04" fill="#ffffff"/><rect x="53.11" y="100.81" width="4.11" height="1.48" rx="0.74" fill="#ffc93c" transform="rotate(198.02 55.17 101.55)"/><rect x="35.57" y="89.8" width="5.47" height="1.97" rx="0.99" fill="#7b5cff" transform="rotate(317.85 38.3 90.78)"/><rect x="3.42" y="144.63" width="5.02" height="1.81" rx="0.9" fill="#7b5cff" transform="rotate(305.71 5.93 145.54)"/><rect x="6.08" y="30.25" width="3.29" height="1.18" rx="0.59" fill="#22c2a0" transform="rotate(126.2 7.72 30.84)"/><path d="M24.06 11.5q2.05 -2.93 4.1 0t4.1 0" fill="none" stroke="#ffffff" stroke-width="1.29" stroke-linecap="round" transform="rotate(50.01 28.16 11.5)"/><circle cx="7.16" cy="0.16" r="1.63" fill="#7b5cff"/><rect x="33.68" y="101.01" width="4.98" height="1.79" rx="0.9" fill="#ff5a4f" transform="rotate(186.57 36.17 101.91)"/><circle cx="101.35" cy="50.71" r="1.87" fill="#ffffff"/><path d="M53.34 54.26q1.9 -2.72 3.81 0t3.81 0" fill="none" stroke="#ffc93c" stroke-width="1.2" stroke-linecap="round" transform="rotate(350.21 57.15 54.26)"/><circle cx="32.68" cy="49.24" r="2.49" fill="#ff5a4f"/><circle cx="37.71" cy="98.66" r="1.97" fill="#ffc93c"/><path d="M31.64 120.75q1.87 -2.67 3.74 0t3.74 0" fill="none" stroke="#22c2a0" stroke-width="1.18" stroke-linecap="round" transform="rotate(321.28 35.39 120.75)"/><rect x="20.72" y="122.49" width="4.38" height="1.58" rx="0.79" fill="#7b5cff" transform="rotate(66.82 22.91 123.27)"/><polygon points="82.51,67.23 82.7,66.04 81.71,65.36 82.9,65.18 83.24,64.02 83.78,65.1 84.99,65.06 84.13,65.91 84.53,67.05 83.46,66.49" fill="#ff5a4f"/><polygon points="81.83,132.14 84.13,132.67 85.57,130.81 85.78,133.15 88,133.95 85.83,134.88 85.75,137.23 84.2,135.45 81.94,136.11 83.15,134.09" fill="#ffc93c"/><path d="M27.34 17.48q0.92 -1.31 1.83 0t1.83 0" fill="none" stroke="#ffffff" stroke-width="0.58" stroke-linecap="round" transform="rotate(151.59 29.17 17.48)"/><polygon points="25.94,40.91 27.29,41.46 28.35,40.45 28.26,41.91 29.54,42.61 28.12,42.97 27.85,44.4 27.08,43.17 25.63,43.35 26.56,42.23" fill="#ffc93c"/><rect x="62.16" y="101.37" width="2.83" height="1.02" rx="0.51" fill="#22c2a0" transform="rotate(93.62 63.58 101.88)"/><circle cx="20.45" cy="28.12" r="2.22" fill="#22c2a0"/><rect x="89.21" y="109.31" width="3.76" height="1.35" rx="0.68" fill="#7b5cff" transform="rotate(285.21 91.09 109.98)"/><circle cx="58.28" cy="40.86" r="1.72" fill="#22c2a0"/><path d="M58.18 33.36q1.69 -2.41 3.37 0t3.37 0" fill="none" stroke="#ffffff" stroke-width="1.06" stroke-linecap="round" transform="rotate(13.09 61.55 33.36)"/><rect x="29.42" y="136.06" width="4.26" height="1.53" rx="0.77" fill="#7b5cff" transform="rotate(53.99 31.55 136.82)"/><path d="M41.98 94.68q0.91 -1.31 1.83 0t1.83 0" fill="none" stroke="#ff5a4f" stroke-width="0.57" stroke-linecap="round" transform="rotate(142.45 43.81 94.68)"/><circle cx="74.61" cy="14.7" r="2.32" fill="#ffc93c"/><path d="M96.96 0.64q1.59 -2.27 3.18 0t3.18 0" fill="none" stroke="#ff5a4f" stroke-width="1" stroke-linecap="round" transform="rotate(328.69 100.14 0.64)"/><path d="M9.03 69.44q1.2 -1.71 2.39 0t2.39 0" fill="none" stroke="#ffffff" stroke-width="0.75" stroke-linecap="round" transform="rotate(21.09 11.42 69.44)"/><path d="M28.23 23.62q1.01 -1.44 2.02 0t2.02 0" fill="none" stroke="#22c2a0" stroke-width="0.64" stroke-linecap="round" transform="rotate(43.94 30.26 23.62)"/><rect x="36.77" y="8.03" width="3.83" height="1.38" rx="0.69" fill="#22c2a0" transform="rotate(304.89 38.69 8.72)"/><circle cx="28.44" cy="98.84" r="1.33" fill="#ffffff"/><circle cx="7.31" cy="142.27" r="1.97" fill="#ffffff"/><rect x="30.07" y="122.57" width="3.54" height="1.27" rx="0.64" fill="#7b5cff" transform="rotate(239.51 31.83 123.2)"/><polygon points="99.3,4.78 99.02,6.38 100.36,7.3 98.75,7.53 98.29,9.09 97.57,7.63 95.95,7.67 97.11,6.54 96.57,5.01 98.01,5.77" fill="#7b5cff"/><polygon points="6.77,63 4.63,62.66 3.42,64.46 3.08,62.32 0.99,61.73 2.92,60.75 2.84,58.58 4.37,60.11 6.41,59.36 5.43,61.29" fill="#22c2a0"/><path d="M63.92 55.74q1.27 -1.81 2.54 0t2.54 0" fill="none" stroke="#22c2a0" stroke-width="0.8" stroke-linecap="round" transform="rotate(141.19 66.46 55.74)"/><path d="M1.74 145.12q1.32 -1.88 2.63 0t2.63 0" fill="none" stroke="#ff5a4f" stroke-width="0.83" stroke-linecap="round" transform="rotate(6.95 4.37 145.12)"/><polygon points="10.17,26.99 7.8,26.56 6.41,28.52 6.1,26.13 3.8,25.42 5.97,24.38 5.94,21.97 7.6,23.72 9.88,22.95 8.73,25.06" fill="#ffc93c"/><polygon points="50.62,61.98 51.13,60.5 50,59.42 51.56,59.45 52.24,58.05 52.69,59.54 54.24,59.76 52.96,60.65 53.23,62.18 51.99,61.24" fill="#7b5cff"/><circle cx="9.76" cy="138.83" r="1.38" fill="#ffc93c"/><polygon points="-0.93,118.8 0.34,119.04 1.09,117.98 1.26,119.26 2.49,119.65 1.32,120.2 1.34,121.49 0.45,120.56 -0.77,120.97 -0.16,119.84" fill="#ffc93c"/><circle cx="73.02" cy="34.54" r="2.5" fill="#ff5a4f"/><path d="M43.26 139.06q1.25 -1.78 2.49 0t2.49 0" fill="none" stroke="#7b5cff" stroke-width="0.78" stroke-linecap="round" transform="rotate(6.94 45.75 139.06)"/><polygon points="36.5,37.07 34.53,38.09 34.63,40.31 33.04,38.75 30.96,39.53 31.96,37.55 30.57,35.81 32.77,36.14 33.99,34.29 34.36,36.48" fill="#ffffff"/><polygon points="62.14,67.34 62.64,66.3 61.91,65.42 63.05,65.57 63.66,64.6 63.87,65.73 64.98,66.02 63.97,66.56 64.04,67.71 63.21,66.92" fill="#ff5a4f"/><polygon points="100.52,24.56 100.54,25.73 101.6,26.2 100.5,26.58 100.39,27.74 99.68,26.81 98.54,27.06 99.21,26.1 98.62,25.09 99.74,25.43" fill="#ffc93c"/><rect x="29.23" y="89" width="3.49" height="1.26" rx="0.63" fill="#ff5a4f" transform="rotate(233.2 30.98 89.63)"/><rect x="29.81" y="58.71" width="5.49" height="1.98" rx="0.99" fill="#ffffff" transform="rotate(193.69 32.56 59.7)"/><polygon points="40.5,135.06 42.39,135.35 43.44,133.76 43.75,135.64 45.59,136.15 43.9,137.03 43.98,138.94 42.62,137.59 40.84,138.27 41.69,136.56" fill="#ffffff"/></svg><svg class="bunting" viewBox="0 0 101.6 24" preserveAspectRatio="none"><path d="M0 3Q50.8 21 101.6 3" fill="none" stroke="#211c55" stroke-width=".6"/><path d="M7.29 5.68L15.29 5.68L11.29 14.68Z" fill="#ffc93c" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M18.58 8.39L26.58 8.39L22.58 17.39Z" fill="#22c2a0" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M29.87 10.39L37.87 10.39L33.87 19.39Z" fill="#7b5cff" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M41.16 11.46L49.16 11.46L45.16 20.46Z" fill="#ff5a4f" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M52.44 11.46L60.44 11.46L56.44 20.46Z" fill="#ffc93c" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M63.73 10.39L71.73 10.39L67.73 19.39Z" fill="#22c2a0" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M75.02 8.39L83.02 8.39L79.02 17.39Z" fill="#7b5cff" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M86.31 5.68L94.31 5.68L90.31 14.68Z" fill="#ff5a4f" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/></svg></div>
+<div class="fit"><div class="in">
+<div class="mono small" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation">
+<polygon points="53,6 61.46,15.95 73.39,10.65 76.69,23.29 89.75,23.7 87.24,36.51 98.82,42.54 91,53 98.82,63.46 87.24,69.49 89.75,82.3 76.69,82.71 73.39,95.35 61.46,90.05 53,100 44.54,90.05 32.61,95.35 29.31,82.71 16.25,82.3 18.76,69.49 7.18,63.46 15,53 7.18,42.54 18.76,36.51 16.25,23.7 29.31,23.29 32.61,10.65 44.54,15.95" fill="#211c55"/>
+<polygon points="50,3 58.46,12.95 70.39,7.65 73.69,20.29 86.75,20.7 84.24,33.51 95.82,39.54 88,50 95.82,60.46 84.24,66.49 86.75,79.3 73.69,79.71 70.39,92.35 58.46,87.05 50,97 41.54,87.05 29.61,92.35 26.31,79.71 13.25,79.3 15.76,66.49 4.18,60.46 12,50 4.18,39.54 15.76,33.51 13.25,20.7 26.31,20.29 29.61,7.65 41.54,12.95" fill="#ffc93c" stroke="#211c55" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="52.5" y="54.5" text-anchor="middle" dominant-baseline="central" font-family='Lilita One,Baloo Bhaijaan 2,Arial Rounded MT Bold,Trebuchet MS,sans-serif' font-size="52" fill="#211c55">5</text>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family='Lilita One,Baloo Bhaijaan 2,Arial Rounded MT Bold,Trebuchet MS,sans-serif' font-size="52" fill="#ff5a4f" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">5</text>
+</svg></div>
+<h2 class="sect" dir="auto">Details</h2>
+<section class="blk"><h3 class="label" dir="auto">When</h3><p class="date" dir="auto">Saturday, April 17, 2027</p><p class="time" dir="auto">11:00 AM · Chicago (GMT-5)</p></section>
+<section class="blk"><h3 class="label" dir="auto">Where</h3><p class="venue" dir="auto">Bramble Park Pavilion</p><p class="addr" dir="auto">400 Larkspur Avenue<br>Maple Falls</p><p class="map" dir="ltr">maps.example.com/bramble-park</p></section>
+<section class="blk"><h3 class="label" dir="auto">The day</h3><ol class="sched"><li><span class="t" dir="auto">11:00 AM</span><span class="i" dir="auto">Bouncy castle opens</span></li><li><span class="t" dir="auto">11:45 AM</span><span class="i" dir="auto">Treasure hunt</span></li><li><span class="t" dir="auto">12:15 PM</span><span class="i" dir="auto">Cake!</span></li></ol></section>
+<section class="blk"><h3 class="label" dir="auto">Dress code</h3><p class="dress" dir="auto">Party hats welcome</p></section>
+<section class="blk"><h3 class="label" dir="auto">Good to know</h3><div class="notes"><p dir="auto">Grown-ups stay for the party. There is coffee.</p></div></section>
+<section class="blk"><h3 class="label" dir="auto">Reply</h3><p class="replyby" dir="auto">Kindly reply by April 5, 2027</p><p class="replyto" dir="ltr">forms.example.com/pip-turns-five</p><p class="rnote" dir="auto">Allergies? Text Maya on 555-0142.</p></section>
+</div></div>
+</article>
+<script>(function(){function over(c){var f=c.querySelectorAll('.fit');for(var i=0;i<f.length;i++){if(f[i].scrollHeight>f[i].clientHeight+1||f[i].scrollWidth>f[i].clientWidth+1)return true;}return false;}
+function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var s=1;c.style.setProperty('--scale','1');while(over(c)&&s>0.52){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over(c))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

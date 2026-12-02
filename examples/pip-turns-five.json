@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/invitation-md/main/schema/invitation-md.schema.json",
+  "lang": "en-US",
+  "theme": "party",
+  "event": "birthday",
+  "hosts": "Maya and Theo Lindqvist",
+  "honourees": ["Pip"],
+  "age": 5,
+  "date": "2027-04-17",
+  "time": "11:00",
+  "end_time": "13:00",
+  "timezone": "America/Chicago",
+  "venue": {
+    "name": "Bramble Park Pavilion",
+    "address": "400 Larkspur Avenue\nMaple Falls",
+    "city": "Maple Falls",
+    "map_url": "https://maps.example.com/bramble-park"
+  },
+  "dress_code": "Party hats welcome",
+  "schedule": [
+    { "time": "11:00", "item": "Bouncy castle opens" },
+    { "time": "11:45", "item": "Treasure hunt" },
+    { "time": "12:15", "item": "Cake!" }
+  ],
+  "rsvp": {
+    "by": "2027-04-05",
+    "method": "link",
+    "url": "https://forms.example.com/pip-turns-five",
+    "note": "Allergies? Text Maya on 555-0142.",
+    "max_party": 4
+  },
+  "notes": "Grown-ups stay for the party. There is coffee.",
+  "return_address": "The Lindqvists\n18 Orchard Way\nMaple Falls",
+  "save_the_date_note": "Invitation to follow"
+}

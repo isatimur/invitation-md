@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-US" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save the date · Pip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
+<style>
+@page{size:152.4mm 101.6mm;margin:0}
+:root{--page-w:152.4mm;--page-h:101.6mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9dbd6;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;--u:calc(var(--k) * 1mm);
+  font-size:calc(var(--k) * var(--scale, 1) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.16);overflow-wrap:break-word;hyphens:manual}
+.card>.art{position:absolute;inset:0;pointer-events:none}
+.card>.art>svg{position:absolute;overflow:visible}
+.card>.art>svg.full{inset:0;width:100%;height:100%}
+.card .fit{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.card .fit>.in{margin-block:auto;width:100%}
+.card .datebig,.card .ageline:empty{display:none}
+.card .names span{display:inline-block}
+.card p,.card h1,.card h2{text-wrap:balance}
+.card .mono svg{display:block;width:100%;height:100%;overflow:visible}
+.card ol,.card ul{list-style:none}
+.card .photo{overflow:hidden}
+.card .photo img{display:block;width:100%;height:100%;object-fit:cover}
+html[dir=rtl] .card *{letter-spacing:0!important}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#4f5358;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none;break-after:page;page-break-after:always}
+  .card:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-party{background:#cdeeff;color:#211c55;font-family:"Nunito","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:700;text-align:center;padding:calc(26*var(--u)) calc(11*var(--u)) calc(12*var(--u))}
+.theme-party .art svg.full{position:absolute;inset:0;width:100%;height:100%}
+.theme-party .art svg.bunting{position:absolute;top:0;left:0;width:100%;height:calc(24*var(--u))}
+.theme-party .fit{background:#fff;border:.6mm solid #211c55;border-radius:calc(5*var(--u));box-shadow:calc(1.6*var(--u)) calc(1.6*var(--u)) 0 #211c55;padding:calc(5*var(--u)) calc(6*var(--u))}
+.theme-party .names.n-short{font-size:6.2em}
+.theme-party .mono{width:7.6em;height:7.6em;margin:0 auto .5em;transform:rotate(-8deg)}
+.theme-party .mono.small{width:5em;height:5em}
+.theme-party .hosts,.theme-party .lead{font-weight:900;font-size:.86em;text-transform:uppercase;letter-spacing:.06em;line-height:1.35;color:#4b4785}
+.theme-party .lead{max-width:20em;margin:.2em auto 0}
+.theme-party .names{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:400;font-size:4.3em;line-height:1;margin:.12em 0 .14em;color:#ff5a4f;text-shadow:.055em .055em 0 #211c55;letter-spacing:.01em}
+.theme-party .names .name{display:block}
+.theme-party .names .amp{display:block;font-size:.5em;color:#7b5cff}
+.theme-party .names .comma{display:none}
+.theme-party .ageline{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;background:#7b5cff;color:#fff;font-size:1em;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3em}
+.theme-party .when{margin-top:.5em}
+.theme-party .date{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-size:1.45em;line-height:1.15}
+.theme-party .time{font-weight:900;color:#ff5a4f;font-size:1.1em}
+.theme-party .where{margin-top:.6em}
+.theme-party .venue{font-weight:900;font-size:1.08em}
+.theme-party .addr{font-weight:700;font-size:.95em;color:#4b4785;line-height:1.35}
+.theme-party .dress{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;background:#22c2a0;color:#fff;margin-top:.6em;font-size:.9em}
+.theme-party .reply{margin-top:.8em;font-weight:800;font-size:.86em;color:#4b4785}
+.theme-party .sect{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:400;font-size:2.8em;line-height:1;color:#ff5a4f;text-shadow:.05em .05em 0 #211c55;margin-bottom:.35em}
+.theme-party .sched{display:inline-block;text-align:start;margin-bottom:.8em}
+.theme-party .sched li{display:flex;gap:.7em;align-items:center;padding:.18em 0}
+.theme-party .sched .t{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;flex:none;background:#ffc93c;color:#211c55;font-size:.85em;min-width:5em;text-align:center}
+.theme-party .sched .i{font-weight:800}
+.theme-party .label{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;background:#211c55;color:#fff;font-size:.74em;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3em}
+.theme-party .map{font-weight:800;color:#7b5cff;font-size:.9em}
+.theme-party .notes{margin-top:.8em;font-size:.95em;line-height:1.4}
+.theme-party .notes p+p{margin-top:.4em}
+.theme-party.std{padding:calc(20*var(--u)) calc(12*var(--u)) calc(10*var(--u))}
+.theme-party.std .names.n-short{font-size:5em}
+.theme-party.std .fit>.in{display:grid;grid-template-columns:auto 1fr;column-gap:calc(5*var(--u));align-items:center;text-align:start}
+.theme-party.std .in>*{grid-column:2}
+.theme-party.std .mono{grid-column:1;grid-row:1 / span 7;width:8.6em;height:8.6em;margin:0}
+.theme-party.std .kicker{display:inline-block;border-radius:999px;padding:.25em .9em .3em;font-weight:900;justify-self:start;background:#ff5a4f;color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:.86em}
+.theme-party.std .names{font-size:3.6em;margin:.12em 0}
+.theme-party.std .names .name,.theme-party.std .names .amp{display:inline-block}
+.theme-party.std .ageline{justify-self:start}
+.theme-party.std .when{margin:0}
+.theme-party.std .place{font-weight:900;color:#4b4785}
+.theme-party.std .follow{font-weight:800;font-size:.82em;color:#7b5cff;margin-top:.4em}
+.theme-party.det{padding:calc(20*var(--u)) calc(8*var(--u)) calc(9*var(--u))}
+.theme-party.det .fit{padding:calc(5*var(--u)) calc(5*var(--u))}
+.theme-party.det .mono{display:none}
+.theme-party.det .sect{font-size:2.4em;margin-bottom:.1em}
+.theme-party.det .blk{margin-top:.55em}
+.theme-party.det .date{font-size:1.15em}
+.theme-party.det .time,.theme-party.det .addr,.theme-party.det .replyby,.theme-party.det .replyto,.theme-party.det .rnote{font-size:.88em}
+.theme-party.det .dress{margin:0}
+.theme-party.det .sched{margin:0}
+.theme-party.det .notes{margin:0;font-size:.88em}
+.theme-party.env{padding:calc(28*var(--u)) calc(12*var(--u)) calc(12*var(--u));padding-inline-start:30%}
+.theme-party.env .from{position:absolute;z-index:1;top:calc(9*var(--u));inset-inline-start:calc(9*var(--u));display:flex;gap:.6em;align-items:center;text-align:start;background:#fff;border:.5mm solid #211c55;border-radius:calc(3*var(--u));padding:.5em .9em .5em .5em}
+.theme-party.env .mono.tiny{width:3.4em;height:3.4em;flex:none;margin:0}
+.theme-party.env .ret{font-size:.78em;font-weight:800;line-height:1.35;color:#4b4785}
+.theme-party.env .fit{text-align:start;padding:calc(5*var(--u)) calc(7*var(--u))}
+.theme-party.env .guest{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-size:2.1em;line-height:1.05;color:#ff5a4f;text-shadow:.05em .05em 0 #211c55;margin-bottom:.2em}
+.theme-party.env .gaddr{font-weight:800;font-size:1.05em;line-height:1.4}
+
+</style>
+</head>
+<body>
+<article class="card std theme-party" style="--w:152.4mm;--h:101.6mm;--k:1.0000">
+<div class="art" aria-hidden="true"><svg class="full" viewBox="0 0 152.4 101.6" preserveAspectRatio="xMidYMid slice"><rect x="43.42" y="19.35" width="4.38" height="1.58" rx="0.79" fill="#ff5a4f" transform="rotate(292.52 45.61 20.14)"/><rect x="11.7" y="66.98" width="4.87" height="1.75" rx="0.88" fill="#ffc93c" transform="rotate(342.69 14.13 67.86)"/><circle cx="57.21" cy="47.55" r="1.66" fill="#ffc93c"/><path d="M63.08 74.38q1.36 -1.94 2.72 0t2.72 0" fill="none" stroke="#ffc93c" stroke-width="0.85" stroke-linecap="round" transform="rotate(211.37 65.8 74.38)"/><circle cx="75.96" cy="82.52" r="2.28" fill="#ff5a4f"/><circle cx="24.27" cy="30.11" r="1.4" fill="#ffc93c"/><circle cx="43.42" cy="65.81" r="2.54" fill="#ff5a4f"/><polygon points="106.58,18.05 108.78,17.7 109.39,15.56 110.41,17.54 112.64,17.46 111.06,19.04 111.83,21.13 109.84,20.12 108.08,21.5 108.43,19.29" fill="#22c2a0"/><rect x="98.33" y="94.82" width="3.58" height="1.29" rx="0.64" fill="#ffc93c" transform="rotate(166.69 100.12 95.47)"/><path d="M69.81 91.53q1.97 -2.82 3.95 0t3.95 0" fill="none" stroke="#7b5cff" stroke-width="1.24" stroke-linecap="round" transform="rotate(277.33 73.76 91.53)"/><path d="M2.76 101.09q1.26 -1.79 2.51 0t2.51 0" fill="none" stroke="#ffc93c" stroke-width="0.79" stroke-linecap="round" transform="rotate(318.26 5.27 101.09)"/><polygon points="0.16,77.28 -0.64,75 -3.04,74.77 -1.12,73.31 -1.64,70.96 0.34,72.33 2.41,71.11 1.72,73.42 3.52,75.01 1.12,75.07" fill="#ffc93c"/><polygon points="87.13,88.2 88.18,86.27 86.87,84.51 89.03,84.91 90.3,83.12 90.59,85.3 92.68,85.95 90.7,86.9 90.72,89.1 89.21,87.5" fill="#ffffff"/><polygon points="51.93,50.09 49.91,50.12 49.08,51.97 48.43,50.05 46.42,49.84 48.04,48.62 47.62,46.64 49.27,47.81 51.03,46.8 50.43,48.73" fill="#ffc93c"/><circle cx="25.96" cy="46.19" r="2.19" fill="#ff5a4f"/><rect x="89.5" y="9.79" width="3.9" height="1.4" rx="0.7" fill="#ffc93c" transform="rotate(212.63 91.44 10.49)"/><rect x="76.9" y="11.69" width="5.3" height="1.91" rx="0.95" fill="#7b5cff" transform="rotate(7.91 79.55 12.65)"/><path d="M40.94 52.3q1.58 -2.26 3.16 0t3.16 0" fill="none" stroke="#ffffff" stroke-width="0.99" stroke-linecap="round" transform="rotate(59.99 44.1 52.3)"/><rect x="54.94" y="66.6" width="4.85" height="1.75" rx="0.87" fill="#ff5a4f" transform="rotate(144.16 57.37 67.48)"/><circle cx="20.25" cy="30.16" r="1.44" fill="#7b5cff"/><circle cx="106.85" cy="21.73" r="2.22" fill="#ff5a4f"/><circle cx="14.07" cy="2.41" r="2.16" fill="#ffffff"/><circle cx="148.69" cy="7.34" r="1.21" fill="#7b5cff"/><circle cx="17.27" cy="96.25" r="1.25" fill="#ffc93c"/><circle cx="79.96" cy="93.98" r="1.93" fill="#ffffff"/><polygon points="123.47,33.34 122.29,33.55 121.98,34.71 121.42,33.65 120.22,33.71 121.06,32.85 120.62,31.73 121.7,32.26 122.63,31.5 122.47,32.69" fill="#ffc93c"/><circle cx="97.47" cy="0.86" r="2.13" fill="#7b5cff"/><circle cx="1.73" cy="25.97" r="2.64" fill="#ff5a4f"/><path d="M90.03 33.4q1.72 -2.45 3.43 0t3.43 0" fill="none" stroke="#22c2a0" stroke-width="1.08" stroke-linecap="round" transform="rotate(342.1 93.46 33.4)"/><path d="M63.33 83.06q1.22 -1.75 2.45 0t2.45 0" fill="none" stroke="#ff5a4f" stroke-width="0.77" stroke-linecap="round" transform="rotate(4.57 65.77 83.06)"/><circle cx="25.11" cy="71.94" r="1.73" fill="#ffc93c"/><rect x="63.83" y="79.71" width="4.93" height="1.77" rx="0.89" fill="#ff5a4f" transform="rotate(295.3 66.29 80.6)"/><polygon points="29.78,24.02 30.03,25.45 31.43,25.82 30.15,26.5 30.23,27.94 29.19,26.94 27.84,27.46 28.48,26.16 27.56,25.04 29,25.24" fill="#7b5cff"/><rect x="14.16" y="89.51" width="4.94" height="1.78" rx="0.89" fill="#7b5cff" transform="rotate(44.7 16.63 90.4)"/><circle cx="116.43" cy="78.76" r="1.36" fill="#7b5cff"/><circle cx="10.27" cy="97.88" r="1.89" fill="#7b5cff"/><path d="M88.66 24.04q1.4 -2.01 2.81 0t2.81 0" fill="none" stroke="#ff5a4f" stroke-width="0.88" stroke-linecap="round" transform="rotate(35.99 91.46 24.04)"/><polygon points="77.77,66.94 78.34,64.65 76.5,63.17 78.85,63.01 79.69,60.81 80.57,62.99 82.92,63.11 81.12,64.62 81.74,66.89 79.74,65.65" fill="#ffc93c"/><polygon points="138.27,2.3 139.87,1.56 139.87,-0.19 141.06,1.09 142.73,0.55 141.88,2.09 142.91,3.51 141.19,3.17 140.15,4.59 139.94,2.84" fill="#7b5cff"/><polygon points="81.82,25.89 80.7,26.31 80.61,27.5 79.87,26.56 78.71,26.84 79.37,25.85 78.74,24.83 79.89,25.15 80.67,24.24 80.72,25.44" fill="#ffc93c"/><polygon points="105.54,90.06 104.69,92.13 106.21,93.77 103.98,93.6 102.88,95.55 102.36,93.38 100.17,92.94 102.07,91.77 101.81,89.55 103.51,91" fill="#22c2a0"/><rect x="26.87" y="10.23" width="4.42" height="1.59" rx="0.8" fill="#ff5a4f" transform="rotate(224.1 29.08 11.02)"/><circle cx="9.94" cy="35.28" r="2.5" fill="#7b5cff"/><polygon points="51.31,101.4 52.58,100.16 51.99,98.49 53.56,99.31 54.97,98.23 54.67,99.98 56.13,100.99 54.38,101.24 53.87,102.94 53.09,101.35" fill="#ff5a4f"/><path d="M104.84 4.52q1.72 -2.46 3.44 0t3.44 0" fill="none" stroke="#ff5a4f" stroke-width="1.08" stroke-linecap="round" transform="rotate(141.01 108.28 4.52)"/><path d="M28.23 76.59q1.13 -1.62 2.26 0t2.26 0" fill="none" stroke="#22c2a0" stroke-width="0.71" stroke-linecap="round" transform="rotate(187.83 30.49 76.59)"/><polygon points="120.57,3.66 122.59,3.29 123.1,1.3 124.07,3.11 126.12,2.98 124.71,4.47 125.46,6.38 123.61,5.49 122.02,6.79 122.3,4.76" fill="#ffffff"/><path d="M79.9 74.72q1.18 -1.69 2.37 0t2.37 0" fill="none" stroke="#ffffff" stroke-width="0.74" stroke-linecap="round" transform="rotate(157.16 82.27 74.72)"/><circle cx="83.54" cy="49.34" r="2.29" fill="#ff5a4f"/><circle cx="67.6" cy="51.27" r="2.51" fill="#7b5cff"/><rect x="66.62" y="63.09" width="3.6" height="1.3" rx="0.65" fill="#7b5cff" transform="rotate(311.99 68.42 63.74)"/><polygon points="25.53,86.43 27.21,87.95 29.3,87.06 28.38,89.13 29.87,90.84 27.61,90.6 26.45,92.55 25.98,90.33 23.76,89.82 25.73,88.69" fill="#ff5a4f"/><polygon points="100.39,25.54 99.72,24.29 98.3,24.37 99.28,23.35 98.76,22.03 100.04,22.64 101.13,21.73 100.95,23.14 102.14,23.9 100.75,24.16" fill="#ffffff"/><path d="M117.07 39.02q1.65 -2.35 3.29 0t3.29 0" fill="none" stroke="#ffffff" stroke-width="1.03" stroke-linecap="round" transform="rotate(11.28 120.36 39.02)"/><polygon points="102.11,18.98 102.61,20.8 104.46,21.11 102.89,22.14 103.16,24 101.7,22.83 100.01,23.66 100.68,21.9 99.36,20.56 101.24,20.65" fill="#ffc93c"/><rect x="107.05" y="3.43" width="5.2" height="1.87" rx="0.94" fill="#ffc93c" transform="rotate(273.9 109.65 4.37)"/><circle cx="139.01" cy="2.39" r="1.67" fill="#ff5a4f"/><polygon points="41.79,44.38 41.76,42.86 40.37,42.24 41.81,41.74 41.97,40.23 42.88,41.45 44.37,41.13 43.5,42.37 44.26,43.69 42.8,43.24" fill="#ffffff"/><path d="M72.16 81.13q1.8 -2.58 3.61 0t3.61 0" fill="none" stroke="#ffffff" stroke-width="1.13" stroke-linecap="round" transform="rotate(105.41 75.77 81.13)"/><circle cx="15.06" cy="23.76" r="2.35" fill="#7b5cff"/><path d="M130.2 75.64q1.9 -2.71 3.8 0t3.8 0" fill="none" stroke="#7b5cff" stroke-width="1.19" stroke-linecap="round" transform="rotate(50.57 133.99 75.64)"/><rect x="39.14" y="65.73" width="4.61" height="1.66" rx="0.83" fill="#ffc93c" transform="rotate(320.36 41.44 66.56)"/><polygon points="36.46,54.82 36.13,53.01 34.34,52.54 35.97,51.67 35.86,49.83 37.19,51.1 38.91,50.43 38.11,52.09 39.28,53.52 37.45,53.27" fill="#22c2a0"/><circle cx="88.65" cy="33.95" r="1.53" fill="#22c2a0"/><rect x="67.29" y="57.63" width="4.4" height="1.58" rx="0.79" fill="#ffffff" transform="rotate(133.54 69.5 58.43)"/><rect x="2.72" y="38.85" width="4.17" height="1.5" rx="0.75" fill="#ff5a4f" transform="rotate(13.64 4.81 39.6)"/><path d="M142.94 51.7q1.77 -2.53 3.54 0t3.54 0" fill="none" stroke="#ff5a4f" stroke-width="1.11" stroke-linecap="round" transform="rotate(105.83 146.48 51.7)"/><path d="M73.26 92.52q0.94 -1.34 1.87 0t1.87 0" fill="none" stroke="#ffffff" stroke-width="0.59" stroke-linecap="round" transform="rotate(82.7 75.13 92.52)"/><rect x="123.78" y="7.84" width="4.32" height="1.55" rx="0.78" fill="#ff5a4f" transform="rotate(303.7 125.94 8.62)"/><path d="M133.54 40.76q1.98 -2.83 3.97 0t3.97 0" fill="none" stroke="#ff5a4f" stroke-width="1.25" stroke-linecap="round" transform="rotate(241.88 137.5 40.76)"/></svg><svg class="bunting" viewBox="0 0 152.4 24" preserveAspectRatio="none"><path d="M0 3Q76.2 21 152.4 3" fill="none" stroke="#211c55" stroke-width=".6"/><path d="M6.89 4.60L14.89 4.60L10.89 13.60Z" fill="#ffc93c" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M17.77 6.50L25.77 6.50L21.77 15.50Z" fill="#22c2a0" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M28.66 8.21L36.66 8.21L32.66 17.21Z" fill="#7b5cff" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M39.54 9.64L47.54 9.64L43.54 18.64Z" fill="#ff5a4f" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M50.43 10.71L58.43 10.71L54.43 19.71Z" fill="#ffc93c" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M61.31 11.37L69.31 11.37L65.31 20.37Z" fill="#22c2a0" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M72.20 11.60L80.20 11.60L76.20 20.60Z" fill="#7b5cff" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M83.09 11.37L91.09 11.37L87.09 20.37Z" fill="#ff5a4f" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M93.97 10.71L101.97 10.71L97.97 19.71Z" fill="#ffc93c" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M104.86 9.64L112.86 9.64L108.86 18.64Z" fill="#22c2a0" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M115.74 8.21L123.74 8.21L119.74 17.21Z" fill="#7b5cff" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M126.63 6.50L134.63 6.50L130.63 15.50Z" fill="#ff5a4f" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/><path d="M137.51 4.60L145.51 4.60L141.51 13.60Z" fill="#ffc93c" stroke="#211c55" stroke-width=".5" stroke-linejoin="round"/></svg></div>
+
+<div class="fit"><div class="in">
+<div class="mono" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation">
+<polygon points="53,6 61.46,15.95 73.39,10.65 76.69,23.29 89.75,23.7 87.24,36.51 98.82,42.54 91,53 98.82,63.46 87.24,69.49 89.75,82.3 76.69,82.71 73.39,95.35 61.46,90.05 53,100 44.54,90.05 32.61,95.35 29.31,82.71 16.25,82.3 18.76,69.49 7.18,63.46 15,53 7.18,42.54 18.76,36.51 16.25,23.7 29.31,23.29 32.61,10.65 44.54,15.95" fill="#211c55"/>
+<polygon points="50,3 58.46,12.95 70.39,7.65 73.69,20.29 86.75,20.7 84.24,33.51 95.82,39.54 88,50 95.82,60.46 84.24,66.49 86.75,79.3 73.69,79.71 70.39,92.35 58.46,87.05 50,97 41.54,87.05 29.61,92.35 26.31,79.71 13.25,79.3 15.76,66.49 4.18,60.46 12,50 4.18,39.54 15.76,33.51 13.25,20.7 26.31,20.29 29.61,7.65 41.54,12.95" fill="#ffc93c" stroke="#211c55" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="52.5" y="54.5" text-anchor="middle" dominant-baseline="central" font-family='Lilita One,Baloo Bhaijaan 2,Arial Rounded MT Bold,Trebuchet MS,sans-serif' font-size="52" fill="#211c55">5</text>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family='Lilita One,Baloo Bhaijaan 2,Arial Rounded MT Bold,Trebuchet MS,sans-serif' font-size="52" fill="#ff5a4f" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">5</text>
+</svg></div>
+<p class="kicker" dir="auto">Save the date</p>
+<h1 class="names n-short" dir="auto"><span class="name">Pip</span></h1>
+<p class="ageline" dir="auto">turning 5</p>
+<div class="when"><p class="datebig" dir="ltr"><span class="m">04</span><span class="d">17</span><span class="y">27</span></p><p class="date" dir="auto">Saturday, April 17, 2027</p></div>
+<p class="place" dir="auto">Maple Falls</p>
+<p class="follow" dir="auto">Invitation to follow</p>
+</div></div>
+</article>
+<script>(function(){function over(c){var f=c.querySelectorAll('.fit');for(var i=0;i<f.length;i++){if(f[i].scrollHeight>f[i].clientHeight+1||f[i].scrollWidth>f[i].clientWidth+1)return true;}return false;}
+function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var s=1;c.style.setProperty('--scale','1');while(over(c)&&s>0.52){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over(c))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

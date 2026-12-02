@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/invitation-md/main/schema/invitation-md.schema.json",
+  "lang": "en",
+  "theme": "minimal",
+  "size": "a5",
+  "event": "launch",
+  "hosts": "Northbank Paper Co.",
+  "honourees": ["Fieldnote Atlas"],
+  "monogram": "FA",
+  "date": "2027-03-11",
+  "time": "18:30",
+  "end_time": "22:00",
+  "timezone": "Europe/Berlin",
+  "venue": {
+    "name": "Hall 4, Kesselhaus Süd",
+    "address": "Am Kanal 9\nBerlin",
+    "city": "Berlin",
+    "map_url": "https://maps.example.com/kesselhaus-sud"
+  },
+  "dress_code": "Come as you are",
+  "schedule": [
+    { "time": "18:30", "item": "Doors open" },
+    { "time": "19:15", "item": "A short talk on making the atlas" },
+    { "time": "20:00", "item": "Drinks, prints and the first copies" }
+  ],
+  "rsvp": {
+    "by": "2027-03-04",
+    "method": "link",
+    "url": "https://rsvp.example.com/fieldnote-atlas",
+    "max_party": 2
+  },
+  "notes": "Step-free entrance on the canal side.",
+  "return_address": "Northbank Paper Co.\nUferstraße 3\nBerlin"
+}

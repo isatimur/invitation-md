@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "invitation-md",
+  "displayName": "Invitation",
+  "version": "0.1.0",
+  "description": "Tell your agent about the day, get invitations to print, a save-the-date and an RSVP page. Print-ready HTML in five themes, plus envelopes from a guest list. Install: /plugin marketplace add isatimur/invitation-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/invitation-md/",
+  "repository": "https://github.com/isatimur/invitation-md",
+  "license": "MIT",
+  "keywords": ["invitation", "wedding", "rsvp", "save-the-date", "print", "agent-skill", "claude-code", "claude-skill"]
+}

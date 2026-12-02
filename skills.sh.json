@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Invitation",
+      "description": "Tell your agent about the day, get invitations to print, a save-the-date and an RSVP page.",
+      "skills": ["invitation-md"]
+    }
+  ]
+}

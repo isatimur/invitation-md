@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Details · Fieldnote Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
+<style>
+@page{size:105mm 148mm;margin:0}
+:root{--page-w:105mm;--page-h:148mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9dbd6;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;--u:calc(var(--k) * 1mm);
+  font-size:calc(var(--k) * var(--scale, 1) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.16);overflow-wrap:break-word;hyphens:manual}
+.card>.art{position:absolute;inset:0;pointer-events:none}
+.card>.art>svg{position:absolute;overflow:visible}
+.card>.art>svg.full{inset:0;width:100%;height:100%}
+.card .fit{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.card .fit>.in{margin-block:auto;width:100%}
+.card .datebig,.card .ageline:empty{display:none}
+.card .names span{display:inline-block}
+.card p,.card h1,.card h2{text-wrap:balance}
+.card .mono svg{display:block;width:100%;height:100%;overflow:visible}
+.card ol,.card ul{list-style:none}
+.card .photo{overflow:hidden}
+.card .photo img{display:block;width:100%;height:100%;object-fit:cover}
+html[dir=rtl] .card *{letter-spacing:0!important}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#4f5358;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none;break-after:page;page-break-after:always}
+  .card:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-minimal{background:#f8f8f6;color:#141414;font-family:"Jost","IBM Plex Sans Arabic","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;font-weight:300;text-align:start;padding:calc(12*var(--u)) calc(12*var(--u)) calc(11*var(--u))}
+.theme-minimal .art .dot{position:absolute;width:calc(3*var(--u));height:calc(3*var(--u));top:calc(12*var(--u));inset-inline-end:calc(12*var(--u))}
+.theme-minimal .fit>.in{margin:0;min-height:100%;display:flex;flex-direction:column}
+.theme-minimal .mono{width:3.6em;height:3.6em;margin-bottom:1.6em;flex:none}
+.theme-minimal .mono.small{width:3em;height:3em;margin-bottom:1em}
+.theme-minimal .hosts,.theme-minimal .lead{font-family:"Jost","IBM Plex Sans Arabic","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:.74em;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.6;max-width:24em}
+.theme-minimal .lead{color:#5e5e5a}
+.theme-minimal .names{font-family:"Instrument Serif","IBM Plex Sans Arabic","Didot","Bodoni 72",Georgia,serif;font-weight:400;font-size:5.2em;line-height:.96;margin:.3em 0 .1em;letter-spacing:-.015em}
+.theme-minimal .names.n-long{font-size:4.2em}
+.theme-minimal .names .name:first-child{display:block}
+.theme-minimal .names .amp{font-style:italic;color:#2436c4;padding-inline-end:.08em}
+.theme-minimal .ageline{font-family:"Instrument Serif","IBM Plex Sans Arabic","Didot","Bodoni 72",Georgia,serif;font-style:italic;font-size:1.6em}
+.theme-minimal .when{margin-top:auto;padding-top:1.4em}
+.theme-minimal .datebig{display:flex;gap:.18em;font-family:"Instrument Serif","IBM Plex Sans Arabic","Didot","Bodoni 72",Georgia,serif;font-size:3.4em;line-height:1;border-top:.25mm solid #141414;padding-top:.18em;margin-bottom:.12em}
+.theme-minimal .datebig span+span::before{content:"/";color:#2436c4;font-style:italic;padding-inline-end:.18em}
+.theme-minimal .date{font-family:"Jost","IBM Plex Sans Arabic","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:.74em;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#141414}
+.theme-minimal .time{font-size:.95em;color:#5e5e5a}
+.theme-minimal .where{margin-top:.9em}
+.theme-minimal .venue{font-weight:500;font-size:1em}
+.theme-minimal .addr{font-size:.92em;color:#5e5e5a;line-height:1.4}
+.theme-minimal .dress{margin-top:.6em;font-size:.92em}
+.theme-minimal .reply{margin-top:1em;padding-top:.7em;border-top:.15mm solid rgba(20,20,20,.3);font-size:.82em;color:#5e5e5a}
+.theme-minimal .sect{font-family:"Instrument Serif","IBM Plex Sans Arabic","Didot","Bodoni 72",Georgia,serif;font-weight:400;font-size:2.8em;line-height:1;margin-bottom:.5em}
+.theme-minimal .sched li{display:flex;gap:1em;padding:.35em 0;border-top:.15mm solid rgba(20,20,20,.25);font-size:1em}
+.theme-minimal .sched .t{flex:none;width:4.6em;font-weight:500;font-variant-numeric:tabular-nums}
+.theme-minimal .label{font-family:"Jost","IBM Plex Sans Arabic","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:.74em;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#2436c4;margin-bottom:.3em}
+.theme-minimal.back .where{margin-top:1.4em}
+.theme-minimal .map{font-size:.9em;text-decoration:underline;text-underline-offset:.2em}
+.theme-minimal .notes{margin-top:1.2em;font-size:.95em;line-height:1.45}
+.theme-minimal .notes p+p{margin-top:.5em}
+.theme-minimal.std{padding:calc(11*var(--u)) calc(12*var(--u))}
+.theme-minimal.std .art .dot{top:auto;bottom:calc(11*var(--u))}
+.theme-minimal.std .fit>.in{display:grid;grid-template-columns:1fr auto;column-gap:calc(8*var(--u));align-content:space-between}
+.theme-minimal.std .in>*{grid-column:1}
+.theme-minimal.std .mono{width:3em;height:3em;margin-bottom:.8em}
+.theme-minimal.std .kicker{font-family:"Jost","IBM Plex Sans Arabic","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:.74em;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#2436c4}
+.theme-minimal.std .names{font-size:3.6em;margin-top:.2em}
+.theme-minimal.std .when{grid-column:2;grid-row:1 / span 8;margin:0;padding:0;align-self:center;text-align:end}
+.theme-minimal.std .datebig{flex-direction:column;gap:0;border:0;padding:0;font-size:3.5em;line-height:.92;margin:0}
+.theme-minimal.std .datebig span+span::before{content:none}
+.theme-minimal.std .datebig .m{color:#2436c4;font-style:italic}
+.theme-minimal.std .date{display:none}
+.theme-minimal.std .place{font-weight:500;margin-top:.6em}
+.theme-minimal.std .follow{font-size:.85em;color:#5e5e5a;margin-top:.2em}
+.theme-minimal.det{padding:calc(11*var(--u)) calc(10*var(--u)) calc(10*var(--u)) calc(12*var(--u))}
+.theme-minimal.det .art .dot{top:calc(11*var(--u));inset-inline-end:calc(10*var(--u))}
+.theme-minimal.det .mono{display:none}
+.theme-minimal.det .sect{font-size:2.6em;margin-bottom:.3em}
+.theme-minimal.det .blk{padding:.5em 0 .55em;border-top:.15mm solid rgba(20,20,20,.3)}
+.theme-minimal.det .blk .label{margin-bottom:.15em}
+.theme-minimal.det .date{font-family:"Jost","IBM Plex Sans Arabic","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:.74em;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:.8em;letter-spacing:.12em}
+.theme-minimal.det .sched li{border:0;padding:.08em 0}
+.theme-minimal.det .notes{margin:0;font-size:.9em}
+.theme-minimal.det .time,.theme-minimal.det .addr,.theme-minimal.det .replyby,.theme-minimal.det .replyto,.theme-minimal.det .rnote,.theme-minimal.det .dress{font-size:.9em;margin:0}
+.theme-minimal.env{padding:calc(12*var(--u)) calc(16*var(--u)) calc(14*var(--u));padding-inline-start:42%}
+.theme-minimal.env .art .dot{width:calc(4*var(--u));height:calc(4*var(--u));top:calc(10*var(--u));inset-inline-end:calc(12*var(--u))}
+.theme-minimal.env .from{position:absolute;top:calc(10*var(--u));inset-inline-start:calc(12*var(--u))}
+.theme-minimal.env .mono.tiny{display:none}
+.theme-minimal.env .ret{font-family:"Jost","IBM Plex Sans Arabic","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:.74em;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:.66em;line-height:1.7;color:#5e5e5a}
+.theme-minimal.env .fit>.in{min-height:0;margin-top:auto;margin-bottom:0}
+.theme-minimal.env .guest{font-family:"Instrument Serif","IBM Plex Sans Arabic","Didot","Bodoni 72",Georgia,serif;font-size:2.6em;line-height:1.05;margin-bottom:.25em}
+.theme-minimal.env .gaddr{font-size:1.05em;line-height:1.5}
+
+</style>
+</head>
+<body>
+<article class="card det theme-minimal" style="--w:105mm;--h:148mm;--k:1.0335">
+<div class="art" aria-hidden="true"><svg class="dot" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#2436c4"/></svg></div>
+<div class="fit"><div class="in">
+<div class="mono small" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><rect x="1" y="1" width="98" height="98" fill="none" stroke="#141414" stroke-width="1.1"/><line x1="16" y1="84" x2="84" y2="16" stroke="#141414" stroke-width=".8"/><text x="33" y="35" text-anchor="middle" dominant-baseline="central" font-family='Instrument Serif,IBM Plex Sans Arabic,Didot,Bodoni 72,Georgia,serif' font-style="italic" fill="#141414" font-size="44">F</text><text x="67" y="67" text-anchor="middle" dominant-baseline="central" font-family='Instrument Serif,IBM Plex Sans Arabic,Didot,Bodoni 72,Georgia,serif' font-style="italic" fill="#141414" font-size="44">A</text><circle cx="91" cy="9" r="3.2" fill="#2436c4"/></svg></div>
+<h2 class="sect" dir="auto">Details</h2>
+<section class="blk"><h3 class="label" dir="auto">When</h3><p class="date" dir="auto">Thursday, March 11, 2027</p><p class="time" dir="auto">6:30 PM · Berlin (GMT+1)</p></section>
+<section class="blk"><h3 class="label" dir="auto">Where</h3><p class="venue" dir="auto">Hall 4, Kesselhaus Süd</p><p class="addr" dir="auto">Am Kanal 9<br>Berlin</p><p class="map" dir="ltr">maps.example.com/kesselhaus-sud</p></section>
+<section class="blk"><h3 class="label" dir="auto">The day</h3><ol class="sched"><li><span class="t" dir="auto">6:30 PM</span><span class="i" dir="auto">Doors open</span></li><li><span class="t" dir="auto">7:15 PM</span><span class="i" dir="auto">A short talk on making the atlas</span></li><li><span class="t" dir="auto">8:00 PM</span><span class="i" dir="auto">Drinks, prints and the first copies</span></li></ol></section>
+<section class="blk"><h3 class="label" dir="auto">Dress code</h3><p class="dress" dir="auto">Come as you are</p></section>
+<section class="blk"><h3 class="label" dir="auto">Good to know</h3><div class="notes"><p dir="auto">Step-free entrance on the canal side.</p></div></section>
+<section class="blk"><h3 class="label" dir="auto">Reply</h3><p class="replyby" dir="auto">Kindly reply by March 4, 2027</p><p class="replyto" dir="ltr">rsvp.example.com/fieldnote-atlas</p></section>
+</div></div>
+</article>
+<script>(function(){function over(c){var f=c.querySelectorAll('.fit');for(var i=0;i<f.length;i++){if(f[i].scrollHeight>f[i].clientHeight+1||f[i].scrollWidth>f[i].clientWidth+1)return true;}return false;}
+function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var s=1;c.style.setProperty('--scale','1');while(over(c)&&s>0.52){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over(c))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

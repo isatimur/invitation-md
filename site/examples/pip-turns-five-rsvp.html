@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RSVP · Pip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:18px;line-height:1.55;min-height:100vh;padding:clamp(12px,4vw,48px) clamp(10px,3vw,24px)}
+.skip{position:absolute;inset-inline-start:8px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:9;transform:translateY(-300%)}
+.skip:focus{transform:none}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sheet{max-width:620px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 60px rgba(0,0,0,.18)}
+.sheet>.art{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero,main{position:relative;z-index:1}
+.hero{text-align:center;padding:clamp(36px,8vw,64px) clamp(20px,6vw,56px) 28px;position:relative}
+.hero .mono{width:88px;height:88px;margin:0 auto 22px}
+.hero .mono svg{width:100%;height:100%;display:block;overflow:visible}
+.lead{font-family:var(--f-label);font-size:.82em;letter-spacing:var(--track,.14em);text-transform:var(--case,uppercase);color:var(--muted);max-width:30em;margin:0 auto}
+.names{font-family:var(--f-display);font-weight:var(--w-display,400);font-size:clamp(44px,11vw,76px);line-height:1.08;margin:.25em 0 .2em;color:var(--names,var(--ink))}
+.names span{display:inline-block}
+.names .amp{font-size:.7em;padding:0 .15em;color:var(--accent)}
+.ageline{font-family:var(--f-label);color:var(--accent);margin-bottom:.4em}
+.when{font-size:1.1em}
+.when .time{color:var(--muted)}
+.venue{margin-top:1em;font-weight:600}
+.addr{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.links a{display:inline-block;border:1px solid var(--line);padding:9px 16px;text-decoration:none;font-family:var(--f-label);font-size:.8em;letter-spacing:.08em;text-transform:var(--case,uppercase);border-radius:var(--radius,0)}
+.links a:hover{border-color:var(--ink)}
+.blk{padding:26px clamp(20px,6vw,56px);border-top:1px solid var(--line)}
+.blk h2,.form h2{font-family:var(--f-label);font-size:.8em;letter-spacing:var(--track,.14em);text-transform:var(--case,uppercase);color:var(--accent);font-weight:600;margin-bottom:12px}
+.sched li{display:flex;gap:16px;padding:6px 0;border-bottom:1px dotted var(--line)}
+.sched li:last-child{border:0}
+.sched .t{flex:none;min-width:5.2em;font-variant-numeric:tabular-nums;color:var(--muted)}
+.notes p+p,.notes p+ul,.notes ul+p{margin-top:.6em}
+.notes li{padding-inline-start:1em;position:relative}
+.notes li::before{content:"·";position:absolute;inset-inline-start:0}
+.tz{color:var(--muted);font-size:.85em;margin-top:8px}
+.form{padding:30px clamp(20px,6vw,56px) 40px;border-top:1px solid var(--line);background:var(--form-bg,transparent)}
+.form h2{font-family:var(--f-display);font-size:clamp(30px,7vw,40px);letter-spacing:0;text-transform:none;color:var(--ink);font-weight:var(--w-display,400);line-height:1.15;margin-bottom:4px}
+.by{color:var(--muted);margin-bottom:22px}
+.field{margin-bottom:18px;border:0}
+.field>label,.field legend{display:block;font-family:var(--f-label);font-size:.78em;letter-spacing:.1em;text-transform:var(--case,uppercase);margin-bottom:6px;color:var(--muted)}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--input,#fff);border:1px solid var(--line);border-radius:var(--radius,0);padding:11px 12px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.choice{display:flex;flex-wrap:wrap;gap:10px}
+.choice label{flex:1 1 200px;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:var(--radius,0);padding:12px 14px;cursor:pointer;background:var(--input,#fff)}
+.choice input{accent-color:var(--accent);width:18px;height:18px}
+.choice label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button{font:inherit;font-family:var(--f-label);letter-spacing:.12em;text-transform:var(--case,uppercase);font-size:.9em;background:var(--button,var(--ink));color:var(--button-ink,var(--paper));border:0;border-radius:var(--radius,0);padding:15px 28px;cursor:pointer;width:100%;margin-top:6px}
+button:hover{filter:brightness(1.12)}
+.privacy{font-size:.82em;color:var(--muted);margin-top:16px}
+.sent{margin-top:14px;padding:12px 14px;border:1px solid var(--accent);border-radius:var(--radius,0)}
+.foot{text-align:center;font-size:.75em;color:var(--muted);padding:18px 0 4px}
+html[dir=rtl] .lead,html[dir=rtl] .blk h2,html[dir=rtl] button,html[dir=rtl] .links a,html[dir=rtl] .field>label,html[dir=rtl] .field legend{letter-spacing:0}
+@media (max-width:420px){body{font-size:17px}.sched li{gap:10px}}
+
+.theme-party{--bg:#cdeeff;--paper:#ffffff;--ink:#211c55;--muted:#4b4785;--accent:#ff5a4f;--line:rgba(33,28,85,.25);--f-display:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--f-text:"Nunito","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--f-label:"Nunito","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--track:.06em;--case:uppercase;--input:#fff;--names:#ff5a4f;--button:#211c55;--radius:14px;--w-display:400}
+
+.theme-party{font-weight:700}
+.theme-party .sheet>.art{position:fixed;inset:0;z-index:0}
+.theme-party .sheet>.art svg{width:100%;height:100%}
+.theme-party .sheet{background:transparent;box-shadow:none;overflow:visible}
+.theme-party .hero,.theme-party main{position:relative;z-index:1;background:#fff;border:3px solid #211c55;border-radius:22px;box-shadow:7px 7px 0 #211c55;margin-bottom:22px}
+.theme-party .hero .mono{width:120px;height:120px;transform:rotate(-8deg)}
+.theme-party .lead{font-weight:900}
+.theme-party .names{text-shadow:.05em .05em 0 #211c55}
+.theme-party .names .amp{color:#7b5cff}
+.theme-party .ageline{display:inline-block;background:#7b5cff;color:#fff;border-radius:999px;padding:4px 16px;font-weight:900}
+.theme-party .when .date{font-family:"Lilita One","Baloo Bhaijaan 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-size:1.3em}
+.theme-party .blk{border-color:transparent}
+.theme-party .blk h2{color:#7b5cff}
+.theme-party .form{border-top:3px dashed #211c55}
+.theme-party .foot{position:relative;z-index:1}
+
+</style>
+</head>
+<body class="rsvp theme-party">
+<a class="skip" href="#reply">Skip to the reply form</a>
+<div class="sheet">
+<div class="art" aria-hidden="true"><svg class="full" viewBox="0 0 120 200" preserveAspectRatio="xMidYMid slice"><rect x="26.91" y="197.11" width="4.21" height="1.52" rx="0.76" fill="#ffffff" transform="rotate(285.1 29.02 197.87)"/><path d="M79.47 80.79q2.02 -2.89 4.04 0t4.04 0" fill="none" stroke="#22c2a0" stroke-width="1.27" stroke-linecap="round" transform="rotate(262.04 83.51 80.79)"/><path d="M99.33 119.93q1.42 -2.03 2.84 0t2.84 0" fill="none" stroke="#ffc93c" stroke-width="0.89" stroke-linecap="round" transform="rotate(198.18 102.16 119.93)"/><path d="M66.21 162.56q1.13 -1.62 2.27 0t2.27 0" fill="none" stroke="#ff5a4f" stroke-width="0.71" stroke-linecap="round" transform="rotate(273.81 68.48 162.56)"/><path d="M89.93 79.7q1.21 -1.73 2.42 0t2.42 0" fill="none" stroke="#ffc93c" stroke-width="0.76" stroke-linecap="round" transform="rotate(190.04 92.35 79.7)"/><rect x="42.35" y="171.35" width="4.45" height="1.6" rx="0.8" fill="#ffffff" transform="rotate(114.99 44.57 172.15)"/><polygon points="26.83,154.95 27.75,153.61 26.93,152.21 28.48,152.68 29.56,151.46 29.6,153.08 31.09,153.73 29.56,154.27 29.4,155.89 28.42,154.6" fill="#22c2a0"/><polygon points="111.19,152 111.24,153.25 112.4,153.73 111.22,154.17 111.12,155.41 110.35,154.43 109.13,154.72 109.82,153.68 109.17,152.61 110.38,152.95" fill="#ff5a4f"/><rect x="48.21" y="187.68" width="2.9" height="1.05" rx="0.52" fill="#7b5cff" transform="rotate(212.23 49.67 188.2)"/><rect x="65.13" y="117.46" width="3.47" height="1.25" rx="0.63" fill="#22c2a0" transform="rotate(130.68 66.87 118.09)"/><path d="M30.21 145.66q2 -2.86 4.01 0t4.01 0" fill="none" stroke="#ffffff" stroke-width="1.26" stroke-linecap="round" transform="rotate(357.99 34.22 145.66)"/><circle cx="13.53" cy="36.4" r="1.6" fill="#ff5a4f"/><rect x="114.52" y="87.04" width="5" height="1.8" rx="0.9" fill="#ffffff" transform="rotate(34.22 117.02 87.94)"/><path d="M55.87 37.92q1.66 -2.37 3.32 0t3.32 0" fill="none" stroke="#7b5cff" stroke-width="1.04" stroke-linecap="round" transform="rotate(28.02 59.19 37.92)"/><polygon points="81.68,74.84 83.37,75.85 84.99,74.74 84.56,76.66 86.11,77.86 84.16,78.03 83.49,79.88 82.72,78.08 80.76,78.02 82.24,76.73" fill="#22c2a0"/><polygon points="49.34,29.35 49.33,27.27 47.44,26.4 49.42,25.75 49.65,23.68 50.89,25.36 52.93,24.95 51.71,26.64 52.73,28.45 50.75,27.82" fill="#ffc93c"/><rect x="51.07" y="12.16" width="3.51" height="1.26" rx="0.63" fill="#ffc93c" transform="rotate(287.4 52.82 12.8)"/><polygon points="98.57,134.7 99.83,133.15 98.95,131.36 100.81,132.08 102.25,130.69 102.14,132.68 103.9,133.62 101.97,134.13 101.63,136.1 100.55,134.42" fill="#ffc93c"/><polygon points="39.45,132.1 38.12,133.11 38.48,134.74 37.1,133.79 35.66,134.63 36.15,133.04 34.9,131.93 36.57,131.89 37.24,130.36 37.79,131.94" fill="#ff5a4f"/><rect x="61.72" y="127.08" width="2.52" height="0.91" rx="0.45" fill="#7b5cff" transform="rotate(3.46 62.99 127.54)"/><path d="M105.98 148.05q1.45 -2.08 2.91 0t2.91 0" fill="none" stroke="#ffffff" stroke-width="0.91" stroke-linecap="round" transform="rotate(312.14 108.88 148.05)"/><rect x="86.24" y="90.49" width="3.54" height="1.28" rx="0.64" fill="#ffc93c" transform="rotate(33.57 88.01 91.13)"/><rect x="61.32" y="195.01" width="4.83" height="1.74" rx="0.87" fill="#7b5cff" transform="rotate(53.54 63.73 195.88)"/><path d="M23.63 34.22q0.89 -1.26 1.77 0t1.77 0" fill="none" stroke="#7b5cff" stroke-width="0.56" stroke-linecap="round" transform="rotate(95.27 25.4 34.22)"/><circle cx="119.18" cy="27.03" r="1.31" fill="#22c2a0"/><polygon points="87.56,31.41 89.04,30.7 89.01,29.06 90.15,30.24 91.7,29.7 90.93,31.15 91.92,32.46 90.3,32.17 89.36,33.52 89.14,31.89" fill="#22c2a0"/><polygon points="116.24,95.44 114.61,94.31 112.89,95.31 113.47,93.41 111.98,92.1 113.96,92.05 114.76,90.23 115.41,92.1 117.39,92.3 115.81,93.5" fill="#22c2a0"/><circle cx="115.11" cy="52.61" r="2.58" fill="#22c2a0"/><circle cx="1.37" cy="2.96" r="2.38" fill="#7b5cff"/><path d="M54.1 84.81q1.91 -2.73 3.82 0t3.82 0" fill="none" stroke="#22c2a0" stroke-width="1.2" stroke-linecap="round" transform="rotate(331.28 57.92 84.81)"/><path d="M79.96 133.78q1.96 -2.79 3.91 0t3.91 0" fill="none" stroke="#7b5cff" stroke-width="1.23" stroke-linecap="round" transform="rotate(317.8 83.87 133.78)"/><path d="M52.22 159.82q1.43 -2.04 2.85 0t2.85 0" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" transform="rotate(261.88 55.07 159.82)"/><polygon points="19.49,41.33 21.23,39.67 20.45,37.39 22.57,38.53 24.49,37.08 24.07,39.45 26.04,40.83 23.65,41.16 22.95,43.46 21.9,41.29" fill="#7b5cff"/><path d="M77.27 20.22q2.03 -2.9 4.05 0t4.05 0" fill="none" stroke="#ffffff" stroke-width="1.27" stroke-linecap="round" transform="rotate(328.71 81.33 20.22)"/><polygon points="73.19,121.97 73.77,122.95 74.89,122.83 74.14,123.68 74.6,124.72 73.56,124.27 72.71,125.02 72.82,123.89 71.84,123.32 72.95,123.08" fill="#7b5cff"/><path d="M25.51 116.9q2 -2.86 4.01 0t4.01 0" fill="none" stroke="#ffc93c" stroke-width="1.26" stroke-linecap="round" transform="rotate(201.28 29.51 116.9)"/><rect x="15.97" y="49.28" width="2.68" height="0.97" rx="0.48" fill="#ff5a4f" transform="rotate(121.95 17.32 49.76)"/><rect x="78.85" y="4.08" width="2.94" height="1.06" rx="0.53" fill="#ffffff" transform="rotate(118.9 80.32 4.61)"/><polygon points="8.61,67.44 7.54,69.13 8.62,70.82 6.68,70.32 5.41,71.88 5.28,69.87 3.41,69.15 5.28,68.41 5.39,66.4 6.67,67.95" fill="#22c2a0"/><rect x="46.53" y="148.96" width="2.55" height="0.92" rx="0.46" fill="#7b5cff" transform="rotate(344.08 47.8 149.42)"/><rect x="107.63" y="186.51" width="3.57" height="1.29" rx="0.64" fill="#7b5cff" transform="rotate(337.23 109.42 187.16)"/><polygon points="68.15,102.94 67.27,103.84 67.71,105.01 66.59,104.45 65.62,105.23 65.8,103.99 64.76,103.3 65.99,103.1 66.32,101.89 66.9,103" fill="#7b5cff"/><polygon points="107.47,120.35 108.27,119.26 107.63,118.08 108.91,118.51 109.84,117.53 109.82,118.88 111.04,119.46 109.75,119.86 109.58,121.2 108.79,120.1" fill="#22c2a0"/><polygon points="16.41,146.94 14.89,148.51 15.67,150.54 13.72,149.58 12.03,150.95 12.34,148.79 10.51,147.61 12.66,147.24 13.22,145.13 14.24,147.06" fill="#ffffff"/><circle cx="35.64" cy="61.5" r="2.32" fill="#22c2a0"/><polygon points="5.76,129.48 4.92,128.11 3.33,128.3 4.37,127.08 3.7,125.62 5.18,126.23 6.36,125.14 6.24,126.74 7.64,127.53 6.08,127.91" fill="#22c2a0"/><circle cx="87.57" cy="43.86" r="1.15" fill="#ffffff"/><path d="M49.8 133.65q1.08 -1.54 2.15 0t2.15 0" fill="none" stroke="#ff5a4f" stroke-width="0.68" stroke-linecap="round" transform="rotate(193.19 51.95 133.65)"/><rect x="87.25" y="6.48" width="3.82" height="1.37" rx="0.69" fill="#ff5a4f" transform="rotate(247.57 89.16 7.16)"/><polygon points="16.04,182.33 15.37,180.01 12.99,179.65 14.99,178.3 14.6,175.92 16.5,177.4 18.64,176.3 17.82,178.56 19.53,180.26 17.13,180.18" fill="#22c2a0"/><polygon points="86.05,97.61 84.2,96.07 82.02,97.1 82.91,94.86 81.25,93.11 83.66,93.27 84.81,91.15 85.41,93.49 87.78,93.93 85.74,95.22" fill="#7b5cff"/><rect x="61.23" y="127.25" width="4.89" height="1.76" rx="0.88" fill="#7b5cff" transform="rotate(272.25 63.67 128.13)"/><circle cx="100.94" cy="162.95" r="2.05" fill="#22c2a0"/><path d="M100.44 5.6q1.13 -1.62 2.26 0t2.26 0" fill="none" stroke="#7b5cff" stroke-width="0.71" stroke-linecap="round" transform="rotate(36.45 102.7 5.6)"/><rect x="108.66" y="95.87" width="4.91" height="1.77" rx="0.88" fill="#22c2a0" transform="rotate(215.61 111.11 96.75)"/><rect x="31.86" y="179.62" width="5.76" height="2.07" rx="1.04" fill="#ff5a4f" transform="rotate(149.87 34.74 180.66)"/><rect x="39.16" y="90.18" width="4.46" height="1.6" rx="0.8" fill="#ffffff" transform="rotate(207.37 41.39 90.98)"/><rect x="82.73" y="194.39" width="2.86" height="1.03" rx="0.51" fill="#ffc93c" transform="rotate(29.23 84.16 194.91)"/><circle cx="81.65" cy="85.32" r="1.38" fill="#ffc93c"/><path d="M85.31 97.63q0.89 -1.27 1.77 0t1.77 0" fill="none" stroke="#ffffff" stroke-width="0.56" stroke-linecap="round" transform="rotate(256.61 87.09 97.63)"/><path d="M17.41 11.67q2.03 -2.89 4.05 0t4.05 0" fill="none" stroke="#ffc93c" stroke-width="1.27" stroke-linecap="round" transform="rotate(16.35 21.46 11.67)"/><polygon points="120.52,42.06 119.59,40.86 118.11,41.2 118.96,39.94 118.18,38.64 119.64,39.07 120.64,37.92 120.69,39.44 122.08,40.04 120.65,40.55" fill="#7b5cff"/><rect x="30.94" y="149.09" width="4.49" height="1.62" rx="0.81" fill="#ff5a4f" transform="rotate(189.76 33.19 149.9)"/><polygon points="0.01,78.29 1.81,79.4 3.57,78.24 3.07,80.29 4.72,81.61 2.61,81.77 1.87,83.74 1.07,81.79 -1.04,81.69 0.57,80.33" fill="#22c2a0"/><polygon points="92.66,119.35 90.52,119.12 89.41,120.97 88.96,118.86 86.86,118.37 88.73,117.3 88.55,115.15 90.15,116.6 92.13,115.75 91.25,117.72" fill="#22c2a0"/><rect x="89.38" y="162.72" width="4.65" height="1.67" rx="0.84" fill="#22c2a0" transform="rotate(235.33 91.7 163.56)"/><rect x="20.46" y="186.82" width="5.06" height="1.82" rx="0.91" fill="#ff5a4f" transform="rotate(5.35 22.99 187.73)"/><path d="M16.59 104.27q1.46 -2.09 2.93 0t2.93 0" fill="none" stroke="#ffffff" stroke-width="0.92" stroke-linecap="round" transform="rotate(246.42 19.52 104.27)"/><circle cx="58.57" cy="26.06" r="2.44" fill="#7b5cff"/><path d="M68.25 119.56q1.67 -2.38 3.33 0t3.33 0" fill="none" stroke="#22c2a0" stroke-width="1.05" stroke-linecap="round" transform="rotate(164.01 71.59 119.56)"/></svg></div>
+<header class="hero">
+<div class="mono" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation">
+<polygon points="53,6 61.46,15.95 73.39,10.65 76.69,23.29 89.75,23.7 87.24,36.51 98.82,42.54 91,53 98.82,63.46 87.24,69.49 89.75,82.3 76.69,82.71 73.39,95.35 61.46,90.05 53,100 44.54,90.05 32.61,95.35 29.31,82.71 16.25,82.3 18.76,69.49 7.18,63.46 15,53 7.18,42.54 18.76,36.51 16.25,23.7 29.31,23.29 32.61,10.65 44.54,15.95" fill="#211c55"/>
+<polygon points="50,3 58.46,12.95 70.39,7.65 73.69,20.29 86.75,20.7 84.24,33.51 95.82,39.54 88,50 95.82,60.46 84.24,66.49 86.75,79.3 73.69,79.71 70.39,92.35 58.46,87.05 50,97 41.54,87.05 29.61,92.35 26.31,79.71 13.25,79.3 15.76,66.49 4.18,60.46 12,50 4.18,39.54 15.76,33.51 13.25,20.7 26.31,20.29 29.61,7.65 41.54,12.95" fill="#ffc93c" stroke="#211c55" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="52.5" y="54.5" text-anchor="middle" dominant-baseline="central" font-family='Lilita One,Baloo Bhaijaan 2,Arial Rounded MT Bold,Trebuchet MS,sans-serif' font-size="52" fill="#211c55">5</text>
+<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family='Lilita One,Baloo Bhaijaan 2,Arial Rounded MT Bold,Trebuchet MS,sans-serif' font-size="52" fill="#ff5a4f" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">5</text>
+</svg></div>
+<p class="lead" dir="auto">Maya and Theo Lindqvist invite you to a birthday party for</p>
+<h1 class="names" dir="auto"><span class="name">Pip</span></h1>
+<p class="ageline" dir="auto">turning 5</p>
+<div class="when"><p class="date" dir="auto">Saturday, April 17, 2027</p><p class="time" dir="auto">at 11:00 AM</p></div>
+<p class="venue" dir="auto">Bramble Park Pavilion</p>
+<p class="addr" dir="auto">400 Larkspur Avenue<br>Maple Falls</p>
+<p class="links"><a href="https://maps.example.com/bramble-park" rel="noopener">Open the map</a><a href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2Finvitation-md%2F%2FEN%0D%0ACALSCALE%3AGREGORIAN%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Apip-2027-04-17%40invitation-md%0D%0ADTSTAMP%3A20270417T160000Z%0D%0ADTSTART%3A20270417T160000Z%0D%0ADTEND%3A20270417T180000Z%0D%0ASUMMARY%3APip%0D%0ALOCATION%3ABramble%20Park%20Pavilion%5C%2C%20400%20Larkspur%20Avenue%5C%2C%20Maple%20Falls%0D%0ADESCRIPTION%3Ainvite%20you%20to%20a%20birthday%20party%20for%0D%0AURL%3Ahttps%3A%2F%2Fmaps.example.com%2Fbramble-park%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A" download="pip.ics">Add to calendar</a></p>
+</header>
+<main>
+<section class="blk"><h2 dir="auto">The day</h2><ol class="sched"><li><span class="t" dir="auto">11:00 AM</span><span class="i" dir="auto">Bouncy castle opens</span></li><li><span class="t" dir="auto">11:45 AM</span><span class="i" dir="auto">Treasure hunt</span></li><li><span class="t" dir="auto">12:15 PM</span><span class="i" dir="auto">Cake!</span></li></ol><p class="tz" dir="auto">Times are Chicago time (GMT-5).</p></section><section class="blk"><h2 dir="auto">Dress code</h2><p class="dress" dir="auto">Party hats welcome</p></section><section class="blk"><h2 dir="auto">Good to know</h2><div class="notes"><p dir="auto">Grown-ups stay for the party. There is coffee.</p></div></section>
+<form id="reply" class="form" action="https://forms.example.com/pip-turns-five" method="post">
+<h2 dir="auto">Will you join us?</h2>
+<p class="by" dir="auto">Kindly reply by April 5, 2027</p>
+<p class="by" dir="auto">Allergies? Text Maya on 555-0142.</p>
+<div class="field"><label for="name">Your name or names</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+<fieldset class="field"><legend>Will you be there?</legend><div class="choice">
+<label><input type="radio" name="attending" value="yes" required> <span>Joyfully accepts</span></label>
+<label><input type="radio" name="attending" value="no"> <span>Regretfully declines</span></label>
+</div></fieldset>
+<div id="if-yes">
+<div class="field"><label for="party">How many in your party?</label><select id="party" name="party"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="field"><label for="diet">Dietary needs</label><input type="text" id="diet" name="diet"></div>
+</div>
+<div class="field"><label for="message">A note for the hosts</label><textarea id="message" name="message"></textarea></div>
+<button type="submit">Send reply</button>
+<p class="privacy" dir="auto">Your reply goes to the form address the hosts chose. This page stores nothing itself.</p>
+<p class="sent" id="sent" role="status" hidden dir="auto">Your email app should open now. If it does not, write to .</p>
+</form>
+</main>
+</div>
+<p class="foot">invitation-md</p>
+<script type="application/json" id="rsvp-data">{"mode":"link","to":"","subject":"RSVP: Pip","l":{"name":"Your name or names","attending":"Will you be there?","yes":"Yes","no":"No","guests":"Guests","diet":"Dietary needs"}}</script>
+<script>(function(){var c=JSON.parse(document.getElementById('rsvp-data').textContent);var f=document.getElementById('reply');var box=document.getElementById('if-yes');
+function sync(){var y=f.querySelector('input[name=attending]:checked');if(box)box.hidden=!!(y&&y.value==='no');}
+f.addEventListener('change',sync);sync();
+if(c.mode!=='email')return;
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var d=new FormData(f);var yes=d.get('attending')==='yes';
+var t=[c.l.name+': '+d.get('name'),c.l.attending+': '+(yes?c.l.yes:c.l.no)];
+if(yes){t.push(c.l.guests+': '+(d.get('party')||'1'));if(d.get('diet'))t.push(c.l.diet+': '+d.get('diet'));}
+if(d.get('message'))t.push('',d.get('message'));
+location.href='mailto:'+c.to+'?subject='+encodeURIComponent(c.subject+' · '+d.get('name'))+'&body='+encodeURIComponent(t.join('\n'));
+document.getElementById('sent').hidden=false;});})();</script>
+</body>
+</html>

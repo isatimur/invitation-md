@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/invitation-md/main/schema/invitation-md.schema.json",
+  "lang": "ar",
+  "theme": "deco",
+  "event": "wedding",
+  "hosts": "عائلتا الحسيني والنجّار",
+  "honourees": ["ليلى الحسيني", "عمر النجّار"],
+  "date": "2027-10-22",
+  "time": "19:30",
+  "end_time": "23:30",
+  "timezone": "Asia/Amman",
+  "venue": {
+    "name": "قاعة الياسمين",
+    "address": "شارع الورد ١٤\nجبل اللويبدة، عمّان",
+    "city": "عمّان",
+    "map_url": "https://maps.example.com/al-yasmin"
+  },
+  "dress_code": "لباس سهرة",
+  "schedule": [
+    { "time": "19:30", "item": "استقبال الضيوف" },
+    { "time": "20:30", "item": "الزفّة" },
+    { "time": "21:30", "item": "العشاء" }
+  ],
+  "rsvp": {
+    "by": "2027-10-01",
+    "method": "email",
+    "email": "layla.omar@example.com",
+    "max_party": 3
+  },
+  "notes": "يتوفّر موقف للسيارات خلف القاعة.",
+  "return_address": "عائلة الحسيني\nشارع الزيتون ٣\nعمّان",
+  "save_the_date_note": "الدعوة الرسمية لاحقًا"
+}

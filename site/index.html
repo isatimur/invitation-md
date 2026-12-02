@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation · Tell your agent about the day, get invitations to print, a save-the-date and an RSVP page.</title>
+<meta name="description" content="Tell your agent about the day, get invitations to print, a save-the-date and an RSVP page. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/invitation-md/">
+<meta name="theme-color" content="#2b1b30">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Invitation">
+<meta property="og:description" content="Tell your agent about the day, get invitations to print, a save-the-date and an RSVP page.">
+<meta property="og:url" content="https://isatimur.github.io/invitation-md/">
+<meta property="og:image" content="https://isatimur.github.io/invitation-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Invitation: printed wedding and party invitations, a save-the-date and an RSVP page made by invitation-md.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="invitation-md home"><img src="favicon.svg" alt="" width="28" height="28"> invitation-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/invitation-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">An agent skill for the big days</p>
+        <h1>Tell your agent about the day. <em>Get invitations to print.</em></h1>
+        <p class="lede">Names, date, place and how to reply go in. Out come a printed invitation, a save-the-date postcard, a details card, addressed envelopes and an RSVP page. All from one small file.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn ghost" href="#examples">See the examples</a>
+        </div>
+        <p class="fine">Free and open source. Five themes. Works in English, Portuguese, Spanish, French and Arabic.</p>
+      </div>
+      <div class="flatlay" aria-label="Real output from invitation-md">
+        <img class="fl fl-inv" src="shots/harriet-and-samuel-invitation.jpg" alt="Engraved wedding invitation for Harriet Ellery and Samuel Whitcombe: navy script names on white cotton inside a fine double rule" width="720" height="1008">
+        <img class="fl fl-std" src="shots/ana-e-rui-save-the-date.jpg" alt="Save-the-date postcard in Portuguese for Ana and Rui, with drawn leaf sprays and blush flowers" width="864" height="576">
+        <img class="fl fl-env" src="shots/harriet-and-samuel-envelopes.jpg" alt="Envelope addressed in script to Mr and Mrs Alastair Penhallow, with the couple's crest by the return address" width="1044" height="756">
+        <img class="fl fl-rsvp" src="shots/pip-turns-five-rsvp.jpg" alt="RSVP page on a phone for Pip's fifth birthday, with a starburst badge and confetti" width="780" height="1688">
+      </div>
+    </div>
+  </section>
+
+  <section class="set" aria-labelledby="set-h">
+    <div class="wrap">
+      <h2 id="set-h" class="kicker">One event, five pieces</h2>
+      <ol class="pieces">
+        <li><img src="shots/iris-at-seventy-invitation.jpg" alt="Art deco dinner invitation for Iris Ashworth in gold on deep green" loading="lazy" width="720" height="1008"><span><b>Invitation</b> 5×7 in or A5, with a back for the day's plan</span></li>
+        <li><img src="shots/iris-at-seventy-save-the-date.jpg" alt="Art deco save-the-date postcard with the date in gold numerals" loading="lazy" width="864" height="576"><span><b>Save-the-date</b> 4×6 in postcard</span></li>
+        <li><img src="shots/iris-at-seventy-details.jpg" alt="Art deco details card with when, where, the day's plan and how to reply" loading="lazy" width="576" height="864"><span><b>Details card</b> where, when, dress code, notes</span></li>
+        <li><img src="shots/pip-turns-five-envelopes.jpg" alt="Party envelope with confetti and a white address label for the Okafor family" loading="lazy" width="1044" height="756"><span><b>Envelopes</b> DL or A7, one per guest from a CSV</span></li>
+        <li><img src="shots/iris-at-seventy-rsvp.jpg" alt="Art deco RSVP page on a phone with gold names and buttons for the map and the calendar" loading="lazy" width="780" height="1688"><span><b>RSVP page</b> one HTML file for any web host</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Tell your agent</h3><p>"Pip turns five on 17 April, 11 till 1, Bramble Park. Reply by the 5th." The skill asks for anything it is missing.</p></li>
+        <li><span class="num">2</span><h3>Pick a look</h3><p>It writes one JSON file and shows your invitation in three themes side by side. You choose.</p></li>
+        <li><span class="num">3</span><h3>Print and share</h3><p>Print the cards at home or at a print shop. Put the RSVP page on any web host, or send it as a file.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" class="themes">
+    <div class="wrap">
+      <h2>Five themes, five kinds of day</h2>
+      <p class="sub">Each theme has its own type, layout and drawn ornaments. Every picture here is real output.</p>
+      <ul class="gallery">
+        <li><a href="examples/harriet-and-samuel-engraved.html"><img src="shots/engraved.jpg" alt="Engraved theme: copperplate script names and small caps in navy on white cotton" loading="lazy" width="720" height="1008"></a><h3>engraved</h3><p>Copperplate script, Garamond small caps, a blind-debossed panel. Formal weddings.</p></li>
+        <li><a href="examples/ana-e-rui-garden.html"><img src="shots/garden.jpg" alt="Garden theme: flowing script and leaf sprays with blush flowers, in Portuguese" loading="lazy" width="720" height="1008"></a><h3>garden</h3><p>Flowing script, drawn leaves and a leaf wreath. Garden weddings and showers.</p></li>
+        <li><a href="examples/fieldnote-launch-minimal.html"><img src="shots/minimal.jpg" alt="Minimal theme: big serif title and date numerals with one cobalt dot" loading="lazy" width="840" height="1191"></a><h3>minimal</h3><p>Large serif, tracked captions, one cobalt dot. Launches and city weddings.</p></li>
+        <li><a href="examples/pip-turns-five-party.html"><img src="shots/party.jpg" alt="Party theme: bunting, confetti and a starburst age badge for Pip's fifth birthday" loading="lazy" width="720" height="1008"></a><h3>party</h3><p>Sticker names, bunting, confetti and an age badge. Kids' birthdays.</p></li>
+        <li><a href="examples/iris-at-seventy-deco.html"><img src="shots/deco.jpg" alt="Deco theme: gold foil names, stepped frame and sunray fans on deep green" loading="lazy" width="720" height="1008"></a><h3>deco</h3><p>Gold-foil capitals, stepped frames, sunrays. Evening dinners and galas.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsvp-note">
+    <div class="wrap rsvp-grid">
+      <img src="shots/layla-and-omar-rsvp.jpg" alt="Arabic RSVP page set right to left, in gold on deep green, for Layla and Omar" loading="lazy" width="780" height="1688">
+      <div>
+        <h2>The RSVP page keeps nothing</h2>
+        <p>It is one static HTML file. When a guest replies, it opens their email app with the answer written out to you. Or, if you give it the address of your own form service, it sends the answer there.</p>
+        <p>invitation-md never runs a server, never stores a reply and never sees one. The page also has an "Add to calendar" link and the map.</p>
+        <p class="fine">Arabic, Hebrew, Persian and Urdu pages read right to left, as above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" class="examples">
+    <div class="wrap">
+      <h2>Examples</h2>
+      <p class="sub">Six invented events. Open any card in your browser and print it.</p>
+      <ul class="ex-list">
+        <li><img src="shots/harriet-and-samuel-save-the-date.jpg" alt="Engraved save-the-date for Harriet and Samuel" loading="lazy" width="864" height="576"><div><h3>Harriet &amp; Samuel</h3><p>Black-tie wedding, England</p><p class="links"><a href="examples/harriet-and-samuel-engraved.html">Invitation</a> <a href="examples/harriet-and-samuel-save-the-date.html">Save-the-date</a> <a href="examples/harriet-and-samuel-details.html">Details</a> <a href="examples/harriet-and-samuel-envelopes.html">Envelopes</a> <a href="examples/harriet-and-samuel-rsvp.html">RSVP</a></p></div></li>
+        <li><img src="shots/ana-e-rui-details.jpg" alt="Garden details card in Portuguese for Ana and Rui" loading="lazy" width="576" height="864"><div><h3>Ana &amp; Rui</h3><p>Garden wedding, in Portuguese</p><p class="links"><a href="examples/ana-e-rui-garden.html">Convite</a> <a href="examples/ana-e-rui-save-the-date.html">Reserve a data</a> <a href="examples/ana-e-rui-details.html">Detalhes</a> <a href="examples/ana-e-rui-envelopes.html">Envelopes</a> <a href="examples/ana-e-rui-rsvp.html">Resposta</a></p></div></li>
+        <li><img src="shots/layla-and-omar-invitation.jpg" alt="Deco wedding invitation in Arabic for Layla and Omar" loading="lazy" width="720" height="1008"><div><h3 lang="ar" dir="rtl">ليلى وعمر</h3><p>Evening wedding, in Arabic, right to left</p><p class="links"><a href="examples/layla-and-omar-deco.html">Invitation</a> <a href="examples/layla-and-omar-save-the-date.html">Save-the-date</a> <a href="examples/layla-and-omar-details.html">Details</a> <a href="examples/layla-and-omar-envelopes.html">Envelopes</a> <a href="examples/layla-and-omar-rsvp.html">RSVP</a></p></div></li>
+        <li><img src="shots/pip-turns-five-save-the-date.jpg" alt="Party save-the-date for Pip turning five" loading="lazy" width="864" height="576"><div><h3>Pip turns five</h3><p>Kids' birthday, reply by form link</p><p class="links"><a href="examples/pip-turns-five-party.html">Invitation</a> <a href="examples/pip-turns-five-save-the-date.html">Save-the-date</a> <a href="examples/pip-turns-five-details.html">Details</a> <a href="examples/pip-turns-five-envelopes.html">Envelopes</a> <a href="examples/pip-turns-five-rsvp.html">RSVP</a></p></div></li>
+        <li><img src="shots/iris-at-seventy-save-the-date.jpg" alt="Deco save-the-date for Iris Ashworth's seventieth" loading="lazy" width="864" height="576"><div><h3>Iris at seventy</h3><p>Birthday dinner, New York</p><p class="links"><a href="examples/iris-at-seventy-deco.html">Invitation</a> <a href="examples/iris-at-seventy-save-the-date.html">Save-the-date</a> <a href="examples/iris-at-seventy-details.html">Details</a> <a href="examples/iris-at-seventy-rsvp.html">RSVP</a></p></div></li>
+        <li><img src="shots/fieldnote-launch-save-the-date.jpg" alt="Minimal save-the-date for the Fieldnote Atlas launch" loading="lazy" width="864" height="576"><div><h3>Fieldnote Atlas</h3><p>Book launch, A5, Berlin</p><p class="links"><a href="examples/fieldnote-launch-minimal.html">Invitation</a> <a href="examples/fieldnote-launch-save-the-date.html">Save-the-date</a> <a href="examples/fieldnote-launch-details.html">Details</a> <a href="examples/fieldnote-launch-rsvp.html">RSVP</a></p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <div class="boxes">
+        <div class="box"><h3>Claude Code</h3><pre><code>/plugin marketplace add isatimur/invitation-md
+/plugin install invitation-md@invitation-md</code></pre></div>
+        <div class="box"><h3>Cursor, Codex and other agents</h3><p>With <a href="https://skills.sh">skills.sh</a>:</p><pre><code>npx skills add isatimur/invitation-md</code></pre></div>
+        <div class="box"><h3>Command line</h3><p>Node 20 or newer, no dependencies:</p><pre><code>npx github:isatimur/invitation-md render party.json --guests guests.csv</code></pre></div>
+      </div>
+      <p class="fine">Then ask: "Make invitations for Pip's fifth birthday on 17 April at Bramble Park, 11 till 1. Replies by email to me."</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="wordmark"><img src="favicon.svg" alt="" width="24" height="24"> invitation-md</p>
+      <p>MIT licence. <a href="https://github.com/isatimur/invitation-md">Source on GitHub</a>. Every name, place and address on this site is invented.</p>
+    </div>
+    <div>
+      <h2 class="kicker">More agent skills</h2>
+      <ul class="more">
+        <li><a href="https://github.com/isatimur/presentation-md">presentation-md</a> slide decks</li>
+        <li><a href="https://github.com/isatimur/menu-md">menu-md</a> menus</li>
+        <li><a href="https://github.com/isatimur/invoice-md">invoice-md</a> invoices</li>
+        <li><a href="https://github.com/isatimur/certificate-md">certificate-md</a> certificates</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

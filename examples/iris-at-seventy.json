@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/invitation-md/main/schema/invitation-md.schema.json",
+  "lang": "en-US",
+  "theme": "deco",
+  "event": "dinner",
+  "hosts": "Clara and Benedict Ashworth",
+  "honourees": ["Iris Ashworth"],
+  "age": 70,
+  "date": "2027-11-06",
+  "time": "19:00",
+  "end_time": "23:30",
+  "timezone": "America/New_York",
+  "venue": {
+    "name": "The Halcyon Room",
+    "address": "212 Harlow Street, 9th floor\nNew York",
+    "city": "New York",
+    "map_url": "https://maps.example.com/halcyon-room"
+  },
+  "dress_code": "Black tie optional",
+  "schedule": [
+    { "time": "19:00", "item": "Champagne" },
+    { "time": "20:00", "item": "Dinner" },
+    { "time": "22:00", "item": "Toasts and dancing" }
+  ],
+  "rsvp": {
+    "by": "2027-10-15",
+    "method": "email",
+    "email": "iris.at.seventy@example.com",
+    "max_party": 2
+  },
+  "notes": "No gifts, please. Bring a story about Iris instead.",
+  "return_address": "Clara Ashworth\n41 Linden Place\nBrooklyn",
+  "save_the_date_note": "Invitation to follow"
+}

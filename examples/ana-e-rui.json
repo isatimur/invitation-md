@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/invitation-md/main/schema/invitation-md.schema.json",
+  "lang": "pt-PT",
+  "theme": "garden",
+  "event": "wedding",
+  "hosts": "Teresa e Manuel Brandão · Lúcia e Jorge Seixas",
+  "honourees": ["Ana Brandão", "Rui Seixas"],
+  "date": "2027-09-18",
+  "time": "16:00",
+  "end_time": "23:30",
+  "timezone": "Europe/Lisbon",
+  "venue": {
+    "name": "Quinta do Vale Sereno",
+    "address": "Estrada da Ribeira, 12\nSão Brás do Vale",
+    "city": "São Brás do Vale",
+    "map_url": "https://maps.example.pt/vale-sereno"
+  },
+  "dress_code": "Traje de jardim",
+  "schedule": [
+    { "time": "16:00", "item": "Cerimónia no laranjal" },
+    { "time": "17:30", "item": "Cocktail junto ao lago" },
+    { "time": "19:30", "item": "Jantar" },
+    { "time": "22:00", "item": "Baile" }
+  ],
+  "rsvp": {
+    "by": "2027-07-31",
+    "method": "email",
+    "email": "ana.e.rui@example.pt",
+    "max_party": 4
+  },
+  "notes": "Há estacionamento na quinta.\nAutocarro de regresso à cidade à 01:00.",
+  "return_address": "Rua das Amoreiras, 40, 2.º Esq.\n1200-000 Lisboa",
+  "save_the_date_note": "Convite a seguir"
+}

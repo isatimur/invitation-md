@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/invitation-md/main/schema/invitation-md.schema.json",
+  "lang": "en-GB",
+  "theme": "engraved",
+  "event": "wedding",
+  "hosts": "Margaret and David Ellery",
+  "honourees": ["Harriet Ellery", "Samuel Whitcombe"],
+  "date": "2027-06-19",
+  "date_text": "Saturday the nineteenth of June, two thousand and twenty-seven",
+  "time": "14:30",
+  "time_text": "at half past two o’clock",
+  "end_time": "23:59",
+  "timezone": "Europe/London",
+  "venue": {
+    "name": "The Orangery at Hollins Mere",
+    "address": "Hollins Lane, Lower Wenford\nGloucestershire",
+    "city": "Lower Wenford",
+    "map_url": "https://maps.example.com/hollins-mere"
+  },
+  "dress_code": "Black tie",
+  "schedule": [
+    { "time": "14:30", "item": "Ceremony in the walled garden" },
+    { "time": "15:30", "item": "Drinks on the lawn" },
+    { "time": "17:30", "item": "Dinner in the Orangery" },
+    { "time": "21:00", "item": "Dancing" },
+    { "time": "00:00", "item": "Carriages" }
+  ],
+  "rsvp": {
+    "by": "2027-05-01",
+    "method": "email",
+    "email": "harriet.and.sam@example.com",
+    "note": "Please tell us about any dietary needs.",
+    "max_party": 2
+  },
+  "notes": "Rooms are held at the Wenford Arms until 1 May. Quote “Ellery” when you book.\n\nThe lawn is soft underfoot; flat shoes are kind.",
+  "return_address": "The Old Rectory\nChurch Row, Lower Wenford\nGloucestershire",
+  "save_the_date_note": "Formal invitation to follow"
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RSVP · Harriet Ellery &amp; Samuel Whitcombe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Cormorant+SC:wght@400;500;600&amp;display=swap">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:18px;line-height:1.55;min-height:100vh;padding:clamp(12px,4vw,48px) clamp(10px,3vw,24px)}
+.skip{position:absolute;inset-inline-start:8px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:9;transform:translateY(-300%)}
+.skip:focus{transform:none}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sheet{max-width:620px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 60px rgba(0,0,0,.18)}
+.sheet>.art{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero,main{position:relative;z-index:1}
+.hero{text-align:center;padding:clamp(36px,8vw,64px) clamp(20px,6vw,56px) 28px;position:relative}
+.hero .mono{width:88px;height:88px;margin:0 auto 22px}
+.hero .mono svg{width:100%;height:100%;display:block;overflow:visible}
+.lead{font-family:var(--f-label);font-size:.82em;letter-spacing:var(--track,.14em);text-transform:var(--case,uppercase);color:var(--muted);max-width:30em;margin:0 auto}
+.names{font-family:var(--f-display);font-weight:var(--w-display,400);font-size:clamp(44px,11vw,76px);line-height:1.08;margin:.25em 0 .2em;color:var(--names,var(--ink))}
+.names span{display:inline-block}
+.names .amp{font-size:.7em;padding:0 .15em;color:var(--accent)}
+.ageline{font-family:var(--f-label);color:var(--accent);margin-bottom:.4em}
+.when{font-size:1.1em}
+.when .time{color:var(--muted)}
+.venue{margin-top:1em;font-weight:600}
+.addr{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.links a{display:inline-block;border:1px solid var(--line);padding:9px 16px;text-decoration:none;font-family:var(--f-label);font-size:.8em;letter-spacing:.08em;text-transform:var(--case,uppercase);border-radius:var(--radius,0)}
+.links a:hover{border-color:var(--ink)}
+.blk{padding:26px clamp(20px,6vw,56px);border-top:1px solid var(--line)}
+.blk h2,.form h2{font-family:var(--f-label);font-size:.8em;letter-spacing:var(--track,.14em);text-transform:var(--case,uppercase);color:var(--accent);font-weight:600;margin-bottom:12px}
+.sched li{display:flex;gap:16px;padding:6px 0;border-bottom:1px dotted var(--line)}
+.sched li:last-child{border:0}
+.sched .t{flex:none;min-width:5.2em;font-variant-numeric:tabular-nums;color:var(--muted)}
+.notes p+p,.notes p+ul,.notes ul+p{margin-top:.6em}
+.notes li{padding-inline-start:1em;position:relative}
+.notes li::before{content:"·";position:absolute;inset-inline-start:0}
+.tz{color:var(--muted);font-size:.85em;margin-top:8px}
+.form{padding:30px clamp(20px,6vw,56px) 40px;border-top:1px solid var(--line);background:var(--form-bg,transparent)}
+.form h2{font-family:var(--f-display);font-size:clamp(30px,7vw,40px);letter-spacing:0;text-transform:none;color:var(--ink);font-weight:var(--w-display,400);line-height:1.15;margin-bottom:4px}
+.by{color:var(--muted);margin-bottom:22px}
+.field{margin-bottom:18px;border:0}
+.field>label,.field legend{display:block;font-family:var(--f-label);font-size:.78em;letter-spacing:.1em;text-transform:var(--case,uppercase);margin-bottom:6px;color:var(--muted)}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--input,#fff);border:1px solid var(--line);border-radius:var(--radius,0);padding:11px 12px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.choice{display:flex;flex-wrap:wrap;gap:10px}
+.choice label{flex:1 1 200px;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:var(--radius,0);padding:12px 14px;cursor:pointer;background:var(--input,#fff)}
+.choice input{accent-color:var(--accent);width:18px;height:18px}
+.choice label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button{font:inherit;font-family:var(--f-label);letter-spacing:.12em;text-transform:var(--case,uppercase);font-size:.9em;background:var(--button,var(--ink));color:var(--button-ink,var(--paper));border:0;border-radius:var(--radius,0);padding:15px 28px;cursor:pointer;width:100%;margin-top:6px}
+button:hover{filter:brightness(1.12)}
+.privacy{font-size:.82em;color:var(--muted);margin-top:16px}
+.sent{margin-top:14px;padding:12px 14px;border:1px solid var(--accent);border-radius:var(--radius,0)}
+.foot{text-align:center;font-size:.75em;color:var(--muted);padding:18px 0 4px}
+html[dir=rtl] .lead,html[dir=rtl] .blk h2,html[dir=rtl] button,html[dir=rtl] .links a,html[dir=rtl] .field>label,html[dir=rtl] .field legend{letter-spacing:0}
+@media (max-width:420px){body{font-size:17px}.sched li{gap:10px}}
+
+.theme-engraved{--bg:#e6e8ec;--paper:#fbfbf9;--ink:#1f2b46;--muted:#5a6479;--accent:#7a5c2e;--line:rgba(31,43,70,.22);--f-display:"Pinyon Script","Aref Ruqaa","Snell Roundhand",cursive;--f-text:"Cormorant Garamond","Amiri","Garamond","Iowan Old Style",Georgia,serif;--f-label:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;--track:.16em;--case:none;--input:#fff;--names:#1f2b46}
+
+.theme-engraved .sheet{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'240'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200.035%200'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");outline:1px solid rgba(31,43,70,.35);outline-offset:-14px}
+.theme-engraved .hero{padding-top:clamp(48px,10vw,72px)}
+.theme-engraved .lead{font-size:1em;letter-spacing:.08em}
+.theme-engraved .names .amp{font-family:"Cormorant Garamond","Amiri","Garamond","Iowan Old Style",Georgia,serif;font-style:italic;font-size:.5em;color:#5a6479}
+.theme-engraved .when .date{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;letter-spacing:.12em;font-size:1.05em}
+.theme-engraved .when .time{font-style:italic}
+.theme-engraved .blk h2{font-size:.95em}
+
+</style>
+</head>
+<body class="rsvp theme-engraved">
+<a class="skip" href="#reply">Skip to the reply form</a>
+<div class="sheet">
+<div class="art" aria-hidden="true"></div>
+<header class="hero">
+<div class="mono" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation">
+<circle cx="50" cy="50" r="47" fill="none" stroke="#1f2b46" stroke-width=".7"/>
+<circle cx="50" cy="50" r="44.2" fill="none" stroke="#1f2b46" stroke-width=".3"/>
+<path d="M37 85.71A38 38 0 0 1 14.29 37" fill="none" stroke="#1f2b46" stroke-width=".45"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(33.09 84.03) rotate(264.43)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(25.94 79.41) rotate(341.29)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(20 73.32) rotate(290.14)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(15.56 66.06) rotate(367)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(12.85 57.99) rotate(315.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(12 49.53) rotate(392.71)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(13.06 41.08) rotate(341.57)" fill="#1f2b46"/>
+<path d="M63 85.71A38 38 0 0 0 85.71 37" fill="none" stroke="#1f2b46" stroke-width=".45"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(66.91 84.03) rotate(31.57)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(74.06 79.41) rotate(82.71)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(80 73.32) rotate(5.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(84.44 66.06) rotate(57)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(87.15 57.99) rotate(-19.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(88 49.53) rotate(31.29)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(86.94 41.08) rotate(-45.57)" fill="#1f2b46"/>
+<polygon points="50,7 50.64,8.56 52.2,9.2 50.64,9.84 50,11.4 49.36,9.84 47.8,9.2 49.36,8.56" fill="#1f2b46"/><polygon points="50,88.6 50.64,90.16 52.2,90.8 50.64,91.44 50,93 49.36,91.44 47.8,90.8 49.36,90.16" fill="#1f2b46"/>
+<text x="50" y="49" text-anchor="middle" dominant-baseline="central" font-family='Pinyon Script,Aref Ruqaa,Snell Roundhand,cursive' font-size="38" fill="#1f2b46">HS</text>
+</svg></div>
+<p class="lead" dir="auto">Margaret and David Ellery request the pleasure of your company at the wedding of</p>
+<h1 class="names" dir="auto"><span class="name">Harriet Ellery</span> <span class="amp">&amp;</span> <span class="name">Samuel Whitcombe</span></h1>
+
+<div class="when"><p class="date" dir="auto">Saturday the nineteenth of June, two thousand and twenty-seven</p><p class="time" dir="auto">at half past two o’clock</p></div>
+<p class="venue" dir="auto">The Orangery at Hollins Mere</p>
+<p class="addr" dir="auto">Hollins Lane, Lower Wenford<br>Gloucestershire</p>
+<p class="links"><a href="https://maps.example.com/hollins-mere" rel="noopener">Open the map</a><a href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2Finvitation-md%2F%2FEN%0D%0ACALSCALE%3AGREGORIAN%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Aharriet-ellery-samuel-whitcombe-2027-06-19%40invitation-md%0D%0ADTSTAMP%3A20270619T133000Z%0D%0ADTSTART%3A20270619T133000Z%0D%0ADTEND%3A20270619T225900Z%0D%0ASUMMARY%3AHarriet%20Ellery%20%26%20Samuel%20Whitcombe%0D%0ALOCATION%3AThe%20Orangery%20at%20Hollins%20Mere%5C%2C%20Hollins%20Lane%5C%2C%20Lower%20Wenford%5C%2C%20Gloucestershire%0D%0ADESCRIPTION%3Arequest%20the%20pleasure%20of%20your%20company%20at%20the%20wedding%20of%0D%0AURL%3Ahttps%3A%2F%2Fmaps.example.com%2Fhollins-mere%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A" download="harriet-ellery-samuel-whitcombe.ics">Add to calendar</a></p>
+</header>
+<main>
+<section class="blk"><h2 dir="auto">The day</h2><ol class="sched"><li><span class="t" dir="auto">14:30</span><span class="i" dir="auto">Ceremony in the walled garden</span></li><li><span class="t" dir="auto">15:30</span><span class="i" dir="auto">Drinks on the lawn</span></li><li><span class="t" dir="auto">17:30</span><span class="i" dir="auto">Dinner in the Orangery</span></li><li><span class="t" dir="auto">21:00</span><span class="i" dir="auto">Dancing</span></li><li><span class="t" dir="auto">00:00</span><span class="i" dir="auto">Carriages</span></li></ol><p class="tz" dir="auto">Times are London time (GMT+1).</p></section><section class="blk"><h2 dir="auto">Dress code</h2><p class="dress" dir="auto">Black tie</p></section><section class="blk"><h2 dir="auto">Good to know</h2><div class="notes"><p dir="auto">Rooms are held at the Wenford Arms until 1 May. Quote “Ellery” when you book.</p>
+<p dir="auto">The lawn is soft underfoot; flat shoes are kind.</p></div></section>
+<form id="reply" class="form" action="mailto:harriet.and.sam@example.com?subject=RSVP%3A%20Harriet%20Ellery%20%26%20Samuel%20Whitcombe" method="post" enctype="text/plain">
+<h2 dir="auto">Will you join us?</h2>
+<p class="by" dir="auto">Kindly reply by 1 May 2027</p>
+<p class="by" dir="auto">Please tell us about any dietary needs.</p>
+<div class="field"><label for="name">Your name or names</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+<fieldset class="field"><legend>Will you be there?</legend><div class="choice">
+<label><input type="radio" name="attending" value="yes" required> <span>Joyfully accepts</span></label>
+<label><input type="radio" name="attending" value="no"> <span>Regretfully declines</span></label>
+</div></fieldset>
+<div id="if-yes">
+<div class="field"><label for="party">How many in your party?</label><select id="party" name="party"><option>1</option><option>2</option></select></div>
+<div class="field"><label for="diet">Dietary needs</label><input type="text" id="diet" name="diet"></div>
+</div>
+<div class="field"><label for="message">A note for the hosts</label><textarea id="message" name="message"></textarea></div>
+<button type="submit">Send reply</button>
+<p class="privacy" dir="auto">Sending opens your email app with your reply to harriet.and.sam@example.com. This page stores nothing.</p>
+<p class="sent" id="sent" role="status" hidden dir="auto">Your email app should open now. If it does not, write to harriet.and.sam@example.com.</p>
+</form>
+</main>
+</div>
+<p class="foot">invitation-md</p>
+<script type="application/json" id="rsvp-data">{"mode":"email","to":"harriet.and.sam@example.com","subject":"RSVP: Harriet Ellery \u0026 Samuel Whitcombe","l":{"name":"Your name or names","attending":"Will you be there?","yes":"Yes","no":"No","guests":"Guests","diet":"Dietary needs"}}</script>
+<script>(function(){var c=JSON.parse(document.getElementById('rsvp-data').textContent);var f=document.getElementById('reply');var box=document.getElementById('if-yes');
+function sync(){var y=f.querySelector('input[name=attending]:checked');if(box)box.hidden=!!(y&&y.value==='no');}
+f.addEventListener('change',sync);sync();
+if(c.mode!=='email')return;
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var d=new FormData(f);var yes=d.get('attending')==='yes';
+var t=[c.l.name+': '+d.get('name'),c.l.attending+': '+(yes?c.l.yes:c.l.no)];
+if(yes){t.push(c.l.guests+': '+(d.get('party')||'1'));if(d.get('diet'))t.push(c.l.diet+': '+d.get('diet'));}
+if(d.get('message'))t.push('',d.get('message'));
+location.href='mailto:'+c.to+'?subject='+encodeURIComponent(c.subject+' · '+d.get('name'))+'&body='+encodeURIComponent(t.join('\n'));
+document.getElementById('sent').hidden=false;});})();</script>
+</body>
+</html>

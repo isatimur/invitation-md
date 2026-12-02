@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harriet Ellery &amp; Samuel Whitcombe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Cormorant+SC:wght@400;500;600&amp;display=swap">
+<style>
+@page{size:127mm 177.8mm;margin:0}
+:root{--page-w:127mm;--page-h:177.8mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9dbd6;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;--u:calc(var(--k) * 1mm);
+  font-size:calc(var(--k) * var(--scale, 1) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.16);overflow-wrap:break-word;hyphens:manual}
+.card>.art{position:absolute;inset:0;pointer-events:none}
+.card>.art>svg{position:absolute;overflow:visible}
+.card>.art>svg.full{inset:0;width:100%;height:100%}
+.card .fit{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.card .fit>.in{margin-block:auto;width:100%}
+.card .datebig,.card .ageline:empty{display:none}
+.card .names span{display:inline-block}
+.card p,.card h1,.card h2{text-wrap:balance}
+.card .mono svg{display:block;width:100%;height:100%;overflow:visible}
+.card ol,.card ul{list-style:none}
+.card .photo{overflow:hidden}
+.card .photo img{display:block;width:100%;height:100%;object-fit:cover}
+html[dir=rtl] .card *{letter-spacing:0!important}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#4f5358;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none;break-after:page;page-break-after:always}
+  .card:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-engraved{background-color:#fbfbf9;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'240'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200.045%200'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");color:#1f2b46;font-family:"Cormorant Garamond","Amiri","Garamond","Iowan Old Style",Georgia,serif;text-align:center;
+  padding:calc(15*var(--u)) calc(15*var(--u)) calc(14*var(--u))}
+.theme-engraved .art::before{content:"";position:absolute;inset:calc(4.6*var(--u));border-radius:.5mm;
+  box-shadow:inset .22mm .22mm .35mm rgba(20,28,48,.16),inset -.22mm -.22mm .3mm rgba(255,255,255,1),0 0 0 .2mm rgba(255,255,255,.8)}
+.theme-engraved .fit{text-shadow:0 .028em 0 rgba(255,255,255,.9),0 -.014em .012em rgba(12,18,36,.24)}
+.theme-engraved .mono{width:6.4em;height:6.4em;margin:0 auto 1.1em}
+.theme-engraved .mono.small{width:4.2em;height:4.2em;margin-bottom:.8em}
+.theme-engraved .hosts{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;font-size:1.08em;letter-spacing:.1em;line-height:1.35}
+.theme-engraved .lead{font-style:italic;font-size:1.12em;line-height:1.35;max-width:19em;margin:.25em auto 0}
+.theme-engraved .names{font-family:"Pinyon Script","Aref Ruqaa","Snell Roundhand",cursive;font-weight:400;font-size:3.45em;line-height:1.08;margin:.22em 0 .2em}
+.theme-engraved .names:lang(ar){line-height:1.75;font-size:3em}
+.theme-engraved .names .name{display:block}
+.theme-engraved .names .amp{display:block;font-family:"Cormorant Garamond","Amiri","Garamond","Iowan Old Style",Georgia,serif;font-style:italic;font-size:.42em;line-height:1.25;color:#5a6479;letter-spacing:.06em}
+.theme-engraved .names .comma{display:none}
+.theme-engraved .ageline{font-style:italic;font-size:1.1em;margin-bottom:.3em}
+.theme-engraved .when::before{content:"";display:block;width:7.5em;height:.55em;margin:.2em auto .8em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%208'%3E%3Cpath%20d%3D'M0%204H52M68%204H120'%20stroke%3D'%231f2b46'%20stroke-width%3D'.5'%2F%3E%3Cpath%20d%3D'M60%20.6L63.4%204%2060%207.4%2056.6%204Z'%20fill%3D'none'%20stroke%3D'%231f2b46'%20stroke-width%3D'.6'%2F%3E%3Ccircle%20cx%3D'60'%20cy%3D'4'%20r%3D'1'%20fill%3D'%231f2b46'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.theme-engraved .date{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;font-size:1.12em;letter-spacing:.12em;line-height:1.35}
+.theme-engraved .time{font-style:italic;font-size:1.06em}
+.theme-engraved .where{margin-top:.85em}
+.theme-engraved .venue{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;font-size:1.12em;letter-spacing:.1em;line-height:1.3}
+.theme-engraved .addr{font-size:.98em;line-height:1.35;color:#5a6479}
+.theme-engraved .dress{margin-top:.75em;font-style:italic;font-size:1em}
+.theme-engraved .reply{margin-top:1.2em;font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;font-size:.86em;letter-spacing:.1em;color:#5a6479;line-height:1.4}
+.theme-engraved .sect{font-family:"Pinyon Script","Aref Ruqaa","Snell Roundhand",cursive;font-weight:400;font-size:2.4em;line-height:1.1;margin-bottom:.35em}
+.theme-engraved .sched{margin:0 auto 1em;max-width:18em}
+.theme-engraved .sched li{padding:.28em 0}
+.theme-engraved .sched li+li{border-top:.15mm solid rgba(31,43,70,.18)}
+.theme-engraved .sched .t{display:block;font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;letter-spacing:.14em;font-size:.86em;color:#5a6479}
+.theme-engraved .sched .i{display:block;font-style:italic;font-size:1.12em}
+.theme-engraved .label{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;letter-spacing:.18em;font-size:.82em;color:#5a6479;font-weight:500}
+.theme-engraved .map{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;letter-spacing:.06em;font-size:.9em;margin-top:.2em}
+.theme-engraved .notes{margin-top:1em;font-style:italic;font-size:1em;line-height:1.4}
+.theme-engraved .notes p+p{margin-top:.5em}
+.theme-engraved.std{padding:calc(14*var(--u)) calc(18*var(--u))}
+.theme-engraved.std .mono{display:none}
+.theme-engraved.std .kicker{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;letter-spacing:.32em;font-size:1em;color:#5a6479}
+.theme-engraved.std .names{font-size:3.3em;margin:.08em 0 .12em}
+.theme-engraved.std .names .name,.theme-engraved.std .names .amp{display:inline-block}
+.theme-engraved.std .names .amp{font-size:.5em;padding:0 .25em}
+.theme-engraved.std .when::before{margin:.1em auto .5em}
+.theme-engraved.std .date{font-size:1.25em}
+.theme-engraved.std .place{font-style:italic;font-size:1.1em;margin-top:.2em}
+.theme-engraved.std .follow{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;letter-spacing:.14em;font-size:.78em;color:#5a6479;margin-top:.9em}
+.theme-engraved.det{padding:calc(14*var(--u)) calc(13*var(--u))}
+.theme-engraved.det .sect{font-size:2.2em;margin-bottom:.15em}
+.theme-engraved.det .blk{margin-top:.75em}
+.theme-engraved.det .blk>.label{display:flex;align-items:center;gap:.7em;justify-content:center;margin-bottom:.25em}
+.theme-engraved.det .blk>.label::before,.theme-engraved.det .blk>.label::after{content:"";flex:0 0 1.6em;height:.15mm;background:#1f2b46;opacity:.5}
+.theme-engraved.det .date,.theme-engraved.det .venue{font-size:1em}
+.theme-engraved.det .time,.theme-engraved.det .addr,.theme-engraved.det .replyto,.theme-engraved.det .rnote,.theme-engraved.det .replyby{font-size:.92em}
+.theme-engraved.det .when::before{display:none}
+.theme-engraved.det .sched{margin-bottom:0}
+.theme-engraved.det .sched li{padding:.12em 0;display:flex;gap:.6em;justify-content:center;align-items:baseline;border:0}
+.theme-engraved.det .sched .t,.theme-engraved.det .sched .i{display:inline;font-size:.92em}
+.theme-engraved.det .notes{margin-top:0;font-size:.92em}
+.theme-engraved.env{padding:calc(34*var(--u)) calc(14*var(--u)) calc(14*var(--u));padding-inline-start:44%}
+.theme-engraved.env .from{position:absolute;top:calc(9*var(--u));inset-inline-start:calc(11*var(--u));display:flex;gap:.6em;align-items:flex-start;text-align:start}
+.theme-engraved.env .mono.tiny{width:3em;height:3em;flex:none}
+.theme-engraved.env .ret{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;font-size:.78em;letter-spacing:.06em;line-height:1.35;color:#5a6479;padding-top:.25em}
+.theme-engraved.env .fit{text-align:start}
+.theme-engraved.env .guest{font-family:"Pinyon Script","Aref Ruqaa","Snell Roundhand",cursive;font-size:2.05em;line-height:1.15;margin-bottom:.15em}
+.theme-engraved.env .gaddr{font-family:"Cormorant SC","Amiri","Cormorant Garamond",Georgia,serif;font-size:1.1em;letter-spacing:.06em;line-height:1.45}
+
+</style>
+</head>
+<body>
+<article class="card inv front theme-engraved" style="--w:127mm;--h:177.8mm;--k:1.0000">
+<div class="art" aria-hidden="true"><svg class="full" viewBox="0 0 127 177.8" preserveAspectRatio="none">
+<rect x="8.6" y="8.6" width="109.8" height="160.60000000000002" fill="none" stroke="#1f2b46" stroke-width=".35"/>
+<rect x="9.9" y="9.9" width="107.2" height="158.00000000000003" fill="none" stroke="#1f2b46" stroke-width=".15"/>
+<polygon points="8.6,7.1 8.99,8.21 10.1,8.6 8.99,8.99 8.6,10.1 8.21,8.99 7.1,8.6 8.21,8.21" fill="#1f2b46"/><polygon points="118.4,7.1 118.79,8.21 119.9,8.6 118.79,8.99 118.4,10.1 118.01,8.99 116.9,8.6 118.01,8.21" fill="#1f2b46"/><polygon points="8.6,167.7 8.99,168.81 10.1,169.2 8.99,169.59 8.6,170.7 8.21,169.59 7.1,169.2 8.21,168.81" fill="#1f2b46"/><polygon points="118.4,167.7 118.79,168.81 119.9,169.2 118.79,169.59 118.4,170.7 118.01,169.59 116.9,169.2 118.01,168.81" fill="#1f2b46"/>
+</svg></div>
+<div class="fit"><div class="in">
+<div class="mono" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation">
+<circle cx="50" cy="50" r="47" fill="none" stroke="#1f2b46" stroke-width=".7"/>
+<circle cx="50" cy="50" r="44.2" fill="none" stroke="#1f2b46" stroke-width=".3"/>
+<path d="M37 85.71A38 38 0 0 1 14.29 37" fill="none" stroke="#1f2b46" stroke-width=".45"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(33.09 84.03) rotate(264.43)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(25.94 79.41) rotate(341.29)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(20 73.32) rotate(290.14)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(15.56 66.06) rotate(367)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(12.85 57.99) rotate(315.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(12 49.53) rotate(392.71)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(13.06 41.08) rotate(341.57)" fill="#1f2b46"/>
+<path d="M63 85.71A38 38 0 0 0 85.71 37" fill="none" stroke="#1f2b46" stroke-width=".45"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(66.91 84.03) rotate(31.57)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(74.06 79.41) rotate(82.71)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(80 73.32) rotate(5.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(84.44 66.06) rotate(57)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(87.15 57.99) rotate(-19.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(88 49.53) rotate(31.29)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(86.94 41.08) rotate(-45.57)" fill="#1f2b46"/>
+<polygon points="50,7 50.64,8.56 52.2,9.2 50.64,9.84 50,11.4 49.36,9.84 47.8,9.2 49.36,8.56" fill="#1f2b46"/><polygon points="50,88.6 50.64,90.16 52.2,90.8 50.64,91.44 50,93 49.36,91.44 47.8,90.8 49.36,90.16" fill="#1f2b46"/>
+<text x="50" y="49" text-anchor="middle" dominant-baseline="central" font-family='Pinyon Script,Aref Ruqaa,Snell Roundhand,cursive' font-size="38" fill="#1f2b46">HS</text>
+</svg></div>
+<p class="hosts" dir="auto">Margaret and David Ellery</p>
+<p class="lead" dir="auto">request the pleasure of your company at the wedding of</p>
+<h1 class="names" dir="auto"><span class="name">Harriet Ellery</span> <span class="amp">&amp;</span> <span class="name">Samuel Whitcombe</span></h1>
+<p class="ageline" dir="auto"></p>
+<div class="when"><p class="datebig" dir="ltr"><span class="d">19</span><span class="m">06</span><span class="y">27</span></p><p class="date" dir="auto">Saturday the nineteenth of June, two thousand and twenty-seven</p><p class="time" dir="auto">at half past two o’clock</p></div>
+<div class="where"><p class="venue" dir="auto">The Orangery at Hollins Mere</p><p class="addr" dir="auto">Hollins Lane, Lower Wenford<br>Gloucestershire</p></div>
+<p class="dress" dir="auto">Black tie</p>
+<p class="reply" dir="auto">Kindly reply by 1 May 2027 to harriet.and.sam@example.com</p>
+</div></div>
+</article>
+<article class="card inv back theme-engraved" style="--w:127mm;--h:177.8mm;--k:1.0000">
+<div class="art" aria-hidden="true"><svg class="full" viewBox="0 0 127 177.8" preserveAspectRatio="none">
+<rect x="8.6" y="8.6" width="109.8" height="160.60000000000002" fill="none" stroke="#1f2b46" stroke-width=".35"/>
+<rect x="9.9" y="9.9" width="107.2" height="158.00000000000003" fill="none" stroke="#1f2b46" stroke-width=".15"/>
+<polygon points="8.6,7.1 8.99,8.21 10.1,8.6 8.99,8.99 8.6,10.1 8.21,8.99 7.1,8.6 8.21,8.21" fill="#1f2b46"/><polygon points="118.4,7.1 118.79,8.21 119.9,8.6 118.79,8.99 118.4,10.1 118.01,8.99 116.9,8.6 118.01,8.21" fill="#1f2b46"/><polygon points="8.6,167.7 8.99,168.81 10.1,169.2 8.99,169.59 8.6,170.7 8.21,169.59 7.1,169.2 8.21,168.81" fill="#1f2b46"/><polygon points="118.4,167.7 118.79,168.81 119.9,169.2 118.79,169.59 118.4,170.7 118.01,169.59 116.9,169.2 118.01,168.81" fill="#1f2b46"/>
+</svg></div>
+
+<div class="fit"><div class="in">
+<div class="mono small" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation">
+<circle cx="50" cy="50" r="47" fill="none" stroke="#1f2b46" stroke-width=".7"/>
+<circle cx="50" cy="50" r="44.2" fill="none" stroke="#1f2b46" stroke-width=".3"/>
+<path d="M37 85.71A38 38 0 0 1 14.29 37" fill="none" stroke="#1f2b46" stroke-width=".45"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(33.09 84.03) rotate(264.43)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(25.94 79.41) rotate(341.29)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(20 73.32) rotate(290.14)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(15.56 66.06) rotate(367)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(12.85 57.99) rotate(315.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(12 49.53) rotate(392.71)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(13.06 41.08) rotate(341.57)" fill="#1f2b46"/>
+<path d="M63 85.71A38 38 0 0 0 85.71 37" fill="none" stroke="#1f2b46" stroke-width=".45"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(66.91 84.03) rotate(31.57)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(74.06 79.41) rotate(82.71)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(80 73.32) rotate(5.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(84.44 66.06) rotate(57)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(87.15 57.99) rotate(-19.86)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(88 49.53) rotate(31.29)" fill="#1f2b46"/><path d="M0 0C1.3 -1.75 1.3 -4.9 0 -7C-1.3 -4.9 -1.3 -1.75 0 0Z" transform="translate(86.94 41.08) rotate(-45.57)" fill="#1f2b46"/>
+<polygon points="50,7 50.64,8.56 52.2,9.2 50.64,9.84 50,11.4 49.36,9.84 47.8,9.2 49.36,8.56" fill="#1f2b46"/><polygon points="50,88.6 50.64,90.16 52.2,90.8 50.64,91.44 50,93 49.36,91.44 47.8,90.8 49.36,90.16" fill="#1f2b46"/>
+<text x="50" y="49" text-anchor="middle" dominant-baseline="central" font-family='Pinyon Script,Aref Ruqaa,Snell Roundhand,cursive' font-size="38" fill="#1f2b46">HS</text>
+</svg></div>
+<h2 class="sect" dir="auto">The day</h2><ol class="sched"><li><span class="t" dir="auto">14:30</span><span class="i" dir="auto">Ceremony in the walled garden</span></li><li><span class="t" dir="auto">15:30</span><span class="i" dir="auto">Drinks on the lawn</span></li><li><span class="t" dir="auto">17:30</span><span class="i" dir="auto">Dinner in the Orangery</span></li><li><span class="t" dir="auto">21:00</span><span class="i" dir="auto">Dancing</span></li><li><span class="t" dir="auto">00:00</span><span class="i" dir="auto">Carriages</span></li></ol>
+<div class="where"><p class="label" dir="auto">Where</p><p class="venue" dir="auto">The Orangery at Hollins Mere</p><p class="addr" dir="auto">Hollins Lane, Lower Wenford<br>Gloucestershire</p><p class="map" dir="ltr">maps.example.com/hollins-mere</p></div>
+<div class="notes"><p dir="auto">Rooms are held at the Wenford Arms until 1 May. Quote “Ellery” when you book.</p>
+<p dir="auto">The lawn is soft underfoot; flat shoes are kind.</p></div>
+</div></div>
+</article>
+<script>(function(){function over(c){var f=c.querySelectorAll('.fit');for(var i=0;i<f.length;i++){if(f[i].scrollHeight>f[i].clientHeight+1||f[i].scrollWidth>f[i].clientWidth+1)return true;}return false;}
+function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var s=1;c.style.setProperty('--scale','1');while(over(c)&&s>0.52){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(over(c))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

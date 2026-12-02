@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "invitation-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Tell your agent about the day, get invitations to print, a save-the-date and an RSVP page. Install via /plugin marketplace add isatimur/invitation-md or npx skills add isatimur/invitation-md.",
+  "plugins": [
+    {
+      "name": "invitation-md",
+      "source": "./",
+      "description": "invitation-md skill: event details → JSON → validate → theme previews → invitation, save-the-date, details card, envelopes and an RSVP page.",
+      "homepage": "https://isatimur.github.io/invitation-md/",
+      "license": "MIT",
+      "keywords": ["invitation", "wedding", "rsvp", "save-the-date", "print", "agent-skill"]
+    }
+  ]
+}
